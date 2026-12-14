@@ -3,10 +3,10 @@ name: Despliegue Neuronal a GitHub Pages
 on:
   push:
     branches: [ main ]
-  # Permite ejecutar este workflow manualmente desde la pestaña Actions
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
-# Configuración para evitar despliegues simultáneos que choquen entre sí
 concurrency:
   group: "pages"
   cancel-in-progress: true
@@ -17,7 +17,6 @@ permissions:
   id-token: write
 
 env:
-  # Forzamos a que las acciones de GitHub usen Node 24 internamente
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
@@ -30,13 +29,32 @@ jobs:
       - name: Instalar pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9 # Asegura la versión estable
+          version: 9
 
-      - name: Compilar y empaquetar con Astro
-        uses: withastro/action@v3
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
         with:
           node-version: 24
-          package-manager: pnpm
+          cache: 'pnpm'
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Sincronizar repositorios de GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm sync:github
+
+      - name: Verificar tipos y compilar Astro
+        run: pnpm build
+
+      - name: Validar artefactos dist y Agent-First
+        run: pnpm verify:dist
+
+      - name: Subir artefacto de GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
   deploy:
     needs: build
