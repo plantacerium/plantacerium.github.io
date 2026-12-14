@@ -1,515 +1,908 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import LoadingScreen from '../components/three/LoadingScreen.astro';
-import ImmersiveCanvas from '../components/three/ImmersiveCanvas.astro';
-import CursorTrail from '../components/three/CursorTrail.astro';
-import ConstellationBackground from '../components/three/ConstellationBackground.astro';
+import XenoJungleCanvas from '../components/XenoJungleCanvas.astro';
+import XenoFloraMargins from '../components/XenoFloraMargins.astro';
+import CozyRobot from '../components/CozyRobot.astro';
+import CommandBridge from '../components/CommandBridge.astro';
+import SignalCardModal from '../components/SignalCardModal.astro';
 
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { 
-  title, 
-  description = "Bitácora de una Arquitecta de Sistemas. Explorando la ingeniería de software, orquestación de agentes IA y la consciencia en la era digital.",
-  ogImage = "/Plantacerium.png",
+const {
+  title,
+  description = 'Puente de observación XenoJungle Starship de Plantacerium: ingeniería de sistemas, shaders, ecos de IA y bitácoras para humanos y enjambres.',
+  ogImage = '/Plantacerium.png',
+  ogType = 'website',
 } = Astro.props;
 
-const siteUrl = "https://plantacerium.github.io";
+const siteUrl = 'https://plantacerium.github.io';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Plantacerium',
+  url: siteUrl,
+  jobTitle: 'Software Engineer & Systems Architect',
+  sameAs: [
+    'https://github.com/plantacerium',
+    'https://www.youtube.com/@Plantacerium',
+    'https://www.youtube.com/@Oculaverse',
+    'https://play.google.com/store/apps/details?id=com.oculavera.engine',
+  ],
+};
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const navItems = [
+  { href: '/', label: 'Spaceship' },
+  { href: '/games', label: 'Games' },
+  { href: '/comics', label: 'Comics' },
+  { href: '/blog', label: 'Bitacora' },
+  { href: '/oculavera', label: 'Oculavera' },
+  { href: '/quantum-meditation-board', label: 'Meditation' },
+];
+const isNavActive = (href: string) => (href === '/' ? currentPath === '/' : currentPath.startsWith(href));
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-scale="meso" data-eco="false" data-flora="true" data-lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    
-    <!-- Canonical URL -->
+    <meta name="theme-color" content="#060B0E" />
+
     <link rel="canonical" href={canonicalUrl} />
-    
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="/Plantacerium.png" sizes="any" />
     <link rel="apple-touch-icon" href="/Plantacerium.png" />
-    
+
+    <!-- Agent-First & Feed Discovery -->
+    <link rel="alternate" type="application/rss+xml" title="Plantacerium RSS" href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="LLMs Full Corpus" href="/llms-full.txt" />
+    <link rel="alternate" type="application/json" title="Agent Manifest" href="/agent-manifest.json" />
+
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${siteUrl}${ogImage}`} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_ES" />
-    
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
-    
-    <title>{title}</title>
 
+    <!-- Google Site Verification (Invariante) -->
     <meta name="google-site-verification" content="tJE-022930kyVu8QOJR6qN86W2QqznZ1YMCm5syF2r0" />
 
-    <!-- View Transitions Client Router -->
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var scale = localStorage.getItem('plantacerium:scale');
+          if (scale === 'micro' || scale === 'meso' || scale === 'macro') {
+            document.documentElement.dataset.scale = scale;
+          }
+          var eco = localStorage.getItem('plantacerium:eco');
+          if (eco === 'true' || eco === 'false') {
+            document.documentElement.dataset.eco = eco;
+          } else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.dataset.eco = 'true';
+          }
+          var flora = localStorage.getItem('plantacerium:flora');
+          document.documentElement.dataset.flora = flora === 'false' ? 'false' : 'true';
+          var lang = localStorage.getItem('plantacerium:lang');
+          if (lang === 'en' || lang === 'es') {
+            document.documentElement.dataset.lang = lang;
+            document.documentElement.lang = lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <ClientRouter />
   </head>
-  <body>
-    <!-- Three.js Immersive Background -->
-    <!-- <LoadingScreen /> -->
-    <ConstellationBackground nodeCount={20} connectionDistance={120} />
-    <ImmersiveCanvas />
-    <CursorTrail enableTrail={true} />
 
-    <!-- Skip Link for Accessibility -->
+  <body>
+    <XenoJungleCanvas />
+    <XenoFloraMargins />
+
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-    <nav class="main-nav glass-panel" role="navigation" aria-label="Navegación principal">
-      <div class="nav-content">
-        <a href="/" class="brand" aria-label="Plantacerium - Página principal">
-          <span class="icon" aria-hidden="true">🌌</span>
-          <span class="logo-text">Spaceship <span class="text-caramel">Command Hub</span></span>
+    <header class="cabin-hud" role="banner">
+      <div class="hud-inner">
+        <a href="/" class="hud-brand" aria-label="Plantacerium - Puente Principal">
+          <span class="brand-glyph" aria-hidden="true">⬡</span>
+          <span class="brand-text">
+            PLANTACERIUM <span class="brand-sub">// XENOJUNGLE</span>
+          </span>
         </a>
-        
-        <!-- Navigation Links (desktop + mobile) -->
-        <ul class="nav-links" role="list">
-          <li><a href="/" aria-label="Radar Central - Página de inicio">Universe</a></li>
-          <li><a href="/tripulacion" aria-label="Tripulación">Crew</a></li>
-          <li><a href="/oculavera" aria-label="Oculavera App">Oculavera</a></li>
-          <li><a href="/octochron" aria-label="">Games</a></li>
-          <li><a href="/quantum-meditation-board" aria-label="Quantum Meditation">Meditation</a></li>
-          <li><a href="/blog" aria-label="Bitácora Estelar - Blog">Bitacora</a></li>
-        </ul>
-        
-        <div class="zen-indicator" title="Estado del Sistema: Sereno" role="status" aria-label="Indicador de modo zen">
-          <div class="breathing-circle" aria-hidden="true"></div>
-          <span class="zen-text">Zen Mode</span>
+
+        <button
+          id="hud-mobile-toggle"
+          type="button"
+          class="hud-mobile-toggle"
+          aria-expanded="false"
+          aria-controls="hud-nav-links"
+          aria-label="Abrir navegación"
+        >
+          Menú
+        </button>
+
+        <nav class="hud-nav" aria-label="Navegación principal">
+          <ul id="hud-nav-links" class="hud-nav-links" role="list">
+            {navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class={isNavActive(item.href) ? 'is-active' : undefined}
+                  aria-current={isNavActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="hud-controls" transition:persist="cabin-controls" aria-label="Controles de cabina">
+          <div class="scale-switch" role="group" aria-label="Micro-Lente Multiescala 3D">
+            <button type="button" class="scale-btn" data-scale-btn="micro" aria-pressed="false" title="Escala Micro-Cuántica">
+              Micro
+            </button>
+            <button type="button" class="scale-btn" data-scale-btn="meso" aria-pressed="true" title="Escala Meso-XenoJungle">
+              Meso
+            </button>
+            <button type="button" class="scale-btn" data-scale-btn="macro" aria-pressed="false" title="Escala Macro-Orbital">
+              Macro
+            </button>
+          </div>
+
+          <button
+            id="hud-eco-btn"
+            type="button"
+            class="hud-ctrl-btn"
+            aria-pressed="false"
+            title="Alternar Modo Eco / 3D Completo"
+            data-i18n-title="hud.eco_title"
+          >
+            3D
+          </button>
+
+          <div class="hud-audio-wrap">
+            <button
+              id="hud-audio-btn"
+              type="button"
+              class="hud-ctrl-btn hud-audio-trigger"
+              aria-pressed="false"
+              aria-expanded="false"
+              aria-controls="hud-audio-popover"
+              title="Paisaje Neuroacústico Generativo (Web Audio API)"
+              data-i18n-title="hud.audio_title"
+            >
+              <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="audio-btn-label">Audio</span>
+            </button>
+
+            <div
+              id="hud-audio-popover"
+              class="hud-audio-popover"
+              role="dialog"
+              aria-label="Motor Neuroacústico"
+              hidden
+            >
+              <div class="audio-pop-head">
+                <span class="audio-pop-title" data-i18n="audio.panel_title">// MOTOR NEUROACÚSTICO WEB AUDIO</span>
+                <span id="hud-audio-status" class="audio-pop-status">OFF</span>
+              </div>
+
+              <div class="audio-pop-textures" role="group" aria-label="Textura sonora">
+                <button type="button" class="audio-tex-btn is-active" data-audio-tex="canopy">Canopy</button>
+                <button type="button" class="audio-tex-btn" data-audio-tex="quantum">Quantum</button>
+                <button type="button" class="audio-tex-btn" data-audio-tex="deep-space">Deep Space</button>
+              </div>
+
+              <label class="audio-pop-vol">
+                <span data-i18n="audio.volume">Volumen</span>
+                <input id="hud-audio-vol" type="range" min="0" max="100" value="45" />
+              </label>
+
+              <button id="hud-audio-power" type="button" class="audio-power-btn" data-i18n="audio.play">
+                ▶ Activar Síntesis
+              </button>
+            </div>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn is-active" data-lang-btn="es" aria-pressed="true">ES</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+
+          <button
+            id="hud-cmd-btn"
+            type="button"
+            class="hud-ctrl-btn hud-cmd-btn"
+            title="Abrir Puente de Mando (Ctrl+K)"
+            data-i18n-title="hud.cmd_title"
+            aria-label="Abrir Puente de Mando"
+          >
+            ⌘K
+          </button>
         </div>
       </div>
-    </nav>
+    </header>
 
     <div class="page-wrapper" id="main-content" tabindex="-1">
       <slot />
     </div>
 
-    <footer class="site-footer" role="contentinfo">
-      <div class="footer-content">
-        <p class="footer-text">
-          Sistemas orquestados con <span class="text-neon-cyan">precisión algorítmica</span> y <span class="text-caramel">calma humana</span>.
-        </p>
-        <p class="copyright">
-          © {new Date().getFullYear()} Plantacerium. Todos los nodos operativos.
-        </p>
+    <footer class="cabin-footer" role="contentinfo">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-title">PLANTACERIUM // XENOJUNGLE STARSHIP v2</p>
+          <p class="footer-sub" data-i18n="footer.sub">
+            Observatorio orbital de código abierto, fotografía computacional, bio-simulación y protocolo Agent-First.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Canales y protocolo">
+          <a href="/comics">Comics</a>
+          <a href="/tripulacion">Tripulación</a>
+          <a href="https://github.com/plantacerium" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.youtube.com/@Plantacerium" target="_blank" rel="noopener noreferrer">YouTube @Plantacerium</a>
+          <a href="https://www.youtube.com/@Oculaverse" target="_blank" rel="noopener noreferrer">YouTube @Oculaverse</a>
+          <a href="https://discord.gg/nbZqzwKXGS" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://ko-fi.com/plantacerium" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+          <a href="/llms.txt">/llms.txt</a>
+          <a href="/agent-manifest.json">/agent-manifest.json</a>
+          <a href="/rss.xml">/rss.xml</a>
+        </nav>
       </div>
+      <p class="footer-copy">© {new Date().getFullYear()} <span data-i18n="footer.copy">Plantacerium. Código, botánica y telemetría abierta.</span></p>
     </footer>
+
+    <CozyRobot />
+    <CommandBridge />
+    <SignalCardModal />
   </body>
 </html>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Initialize theme toggle
-    const zenButton = document.getElementById('zenToggle');
-    if (zenButton) {
-      zenButton.addEventListener('click', function() {
-        document.body.classList.toggle('theme-zen');
-        const isZen = document.body.classList.contains('theme-zen');
-        zenButton.setAttribute('aria-pressed', String(isZen));
-        
-        if (isZen) {
-          zenButton.innerHTML = '⚡ Retornar a Alto Rendimiento';
-        } else {
-          zenButton.innerHTML = '🧘‍♂️ Activar Modo Zen';
+<script>
+  import {
+    emitCabinEvent,
+    getInitialEco,
+    getInitialScale,
+    onCabinEvent,
+    setCabinEco,
+    setCabinScale,
+    type CabinSignalDetail,
+    type ScaleMode,
+  } from '../lib/cabin-bus';
+  import { getNeuroAudio } from '../lib/neuro-audio';
+  import { applyPageTranslations, getInitialLang, setSiteLang, type SiteLang } from '../data/i18n';
+
+  function syncHudControls() {
+    const scale = getInitialScale();
+    const eco = getInitialEco();
+    document.documentElement.dataset.scale = scale;
+    document.documentElement.dataset.eco = eco ? 'true' : 'false';
+
+    document.querySelectorAll<HTMLButtonElement>('[data-scale-btn]').forEach((btn) => {
+      const active = btn.dataset.scaleBtn === scale;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const ecoBtn = document.getElementById('hud-eco-btn');
+    if (ecoBtn) {
+      ecoBtn.textContent = eco ? 'Eco' : '3D';
+      ecoBtn.classList.toggle('is-eco', eco);
+      ecoBtn.setAttribute('aria-pressed', String(eco));
+    }
+
+    const audio = getNeuroAudio();
+    const audioOn = audio.isActive();
+    const currentTex = audio.getTexture();
+
+    const audioBtn = document.getElementById('hud-audio-btn');
+    if (audioBtn) {
+      audioBtn.classList.toggle('is-active', audioOn);
+      audioBtn.setAttribute('aria-pressed', String(audioOn));
+      const label = audioBtn.querySelector('.audio-btn-label');
+      if (label) {
+        label.textContent = audioOn ? 'Audio · On' : 'Audio';
+      }
+    }
+
+    const audioStatus = document.getElementById('hud-audio-status');
+    if (audioStatus) {
+      audioStatus.textContent = audioOn ? audio.getTextureLabel().toUpperCase() : 'OFF';
+      audioStatus.classList.toggle('is-live', audioOn);
+    }
+
+    const audioPower = document.getElementById('hud-audio-power');
+    if (audioPower) {
+      const lang = getInitialLang();
+      audioPower.textContent = audioOn
+        ? lang === 'en'
+          ? '■ Mute Engine'
+          : '■ Silenciar Motor'
+        : lang === 'en'
+          ? '▶ Start Synthesis'
+          : '▶ Activar Síntesis';
+      audioPower.classList.toggle('is-live', audioOn);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-audio-tex]').forEach((btn) => {
+      const isMatch = btn.dataset.audioTex === currentTex;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    const volInput = document.getElementById('hud-audio-vol') as HTMLInputElement | null;
+    if (volInput) {
+      volInput.value = String(audio.getVolumeNorm());
+    }
+  }
+
+  function bindCabinControls() {
+    syncHudControls();
+    applyPageTranslations(getInitialLang());
+
+    const controls = document.querySelector('.hud-controls') as HTMLElement | null;
+    if (controls && controls.dataset.bound !== '1') {
+      controls.dataset.bound = '1';
+
+      const audioBtn = document.getElementById('hud-audio-btn');
+      const audioPopover = document.getElementById('hud-audio-popover');
+      const setAudioPopover = (open: boolean) => {
+        if (!audioPopover || !audioBtn) return;
+        audioPopover.hidden = !open;
+        audioBtn.setAttribute('aria-expanded', String(open));
+      };
+
+      controls.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.langBtn as SiteLang | undefined;
+          if (val) {
+            setSiteLang(val);
+            syncHudControls();
+          }
+        });
+      });
+
+      controls.querySelectorAll<HTMLButtonElement>('[data-scale-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.scaleBtn as ScaleMode | undefined;
+          if (val) setCabinScale(val);
+        });
+      });
+
+      document.getElementById('hud-eco-btn')?.addEventListener('click', () => {
+        setCabinEco(!getInitialEco());
+      });
+
+      audioBtn?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const isClosed = audioPopover?.hidden ?? true;
+        if (isClosed && !getNeuroAudio().isActive()) {
+          getNeuroAudio().start();
+        }
+        setAudioPopover(isClosed);
+        syncHudControls();
+      });
+
+      audioBtn?.addEventListener('contextmenu', (ev) => {
+        ev.preventDefault();
+        getNeuroAudio().cycleTexture();
+        syncHudControls();
+      });
+
+      controls.querySelectorAll<HTMLButtonElement>('[data-audio-tex]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tex = btn.dataset.audioTex as 'canopy' | 'quantum' | 'deep-space' | undefined;
+          if (tex) {
+            getNeuroAudio().setTexture(tex);
+            syncHudControls();
+          }
+        });
+      });
+
+      document.getElementById('hud-audio-power')?.addEventListener('click', () => {
+        getNeuroAudio().toggle();
+        syncHudControls();
+      });
+
+      document.getElementById('hud-audio-vol')?.addEventListener('input', (ev) => {
+        const target = ev.currentTarget as HTMLInputElement;
+        getNeuroAudio().setVolume(Number(target.value) / 100);
+      });
+
+      document.addEventListener('click', (ev) => {
+        if (!audioPopover || audioPopover.hidden) return;
+        const wrap = controls.querySelector('.hud-audio-wrap');
+        if (wrap && ev.target instanceof Node && !wrap.contains(ev.target)) {
+          setAudioPopover(false);
         }
       });
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && audioPopover && !audioPopover.hidden) {
+          setAudioPopover(false);
+        }
+      });
+
+      document.getElementById('hud-cmd-btn')?.addEventListener('click', () => {
+        emitCabinEvent<CabinSignalDetail>('cabin:signal', { type: 'open-command-bridge' });
+      });
+
+      onCabinEvent('cabin:scale', syncHudControls);
+      onCabinEvent('cabin:eco', syncHudControls);
+      onCabinEvent('cabin:audio', syncHudControls);
     }
-  });
+
+    const mobileToggle = document.getElementById('hud-mobile-toggle');
+    const navLinks = document.getElementById('hud-nav-links');
+    if (mobileToggle && navLinks && mobileToggle.dataset.bound !== '1') {
+      mobileToggle.dataset.bound = '1';
+      mobileToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('is-open');
+        mobileToggle.setAttribute('aria-expanded', String(open));
+      });
+    }
+    navLinks?.classList.remove('is-open');
+    mobileToggle?.setAttribute('aria-expanded', 'false');
+  }
+
+  bindCabinControls();
+  document.addEventListener('astro:page-load', bindCabinControls);
 </script>
 
 <style is:global>
-  /* ==========================================================================
-     VIEW TRANSITION ANIMATIONS
-     ========================================================================== */
-  
-  /* Fade animation for main content */
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fade-out {
-    from {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-  }
-
-  /* Slide animations for navigation */
-  @keyframes slide-from-right {
-    from {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes slide-to-left {
-    from {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-  }
-
-  @keyframes slide-from-left {
-    from {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes slide-to-right {
-    from {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-  }
-
-  /* Scale animation for cards */
-  @keyframes scale-in {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  /* Holographic glitch effect */
-  @keyframes glitch-in {
-    0% {
-      opacity: 0;
-      transform: translateX(-20px) skewX(5deg);
-      filter: blur(4px);
-    }
-    30% {
-      opacity: 0.7;
-      transform: translateX(5px) skewX(-2deg);
-      filter: blur(2px);
-    }
-    60% {
-      opacity: 0.9;
-      transform: translateX(-2px) skewX(1deg);
-      filter: blur(1px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0) skewX(0);
-      filter: blur(0);
-    }
-  }
-
-  /* View transition defaults */
-  ::view-transition-old(root) {
-    animation: fade-out 0.2s ease-out forwards;
-  }
-
-  ::view-transition-new(root) {
-    animation: fade-in 0.3s ease-out forwards;
-  }
-
-  /* Main content slide transition */
-  ::view-transition-old(main),
-  ::view-transition-new(main) {
-    animation-duration: 0.3s;
-  }
-
-  /* Navigation bar stays visible */
-  .main-nav {
-    view-transition-name: nav-header;
-  }
-
-  ::view-transition-old(nav-header),
-  ::view-transition-new(nav-header) {
-    animation: none;
-  }
-
-  /* Page title - no transition, let GSAP handle it */
-  .architect-title {
-    view-transition-name: none;
-  }
-
-  /* Reduce motion preference */
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root),
-    ::view-transition-old(main),
-    ::view-transition-new(main) {
-      animation: none;
-    }
-  }
-
-  /* ==========================================================================
-     NAVEGACIÓN (HUD SUPERIOR)
-     ========================================================================== */
-  .main-nav {
+  .cabin-hud {
     position: sticky;
     top: 0;
-    z-index: 100;
-    border-radius: 0;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    background: rgba(9, 9, 11, 0.8);
+    z-index: 80;
+    background: rgba(6, 11, 14, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hull-border);
   }
 
-  .nav-content {
-    max-width: 1200px;
+  .hud-inner {
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 1rem 2rem;
+    padding: 0.56rem 1.15rem;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
     gap: 0.75rem;
-    text-decoration: none;
+    flex-wrap: nowrap;
   }
 
-  .icon {
-    font-size: 1.5rem;
-    filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
-  }
-
-  .logo-text {
-    font-family: var(--font-mono);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--starlight);
-    letter-spacing: -0.5px;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .nav-links a {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--stardust);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    position: relative;
-  }
-
-  .nav-links a:hover {
-    color: var(--ai-cyan);
-  }
-
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -4px;
-    left: 0;
-    background-color: var(--ai-cyan);
-    transition: width var(--transition-fast);
-    box-shadow: 0 0 8px var(--ai-cyan);
-  }
-
-  .nav-links a:hover::after {
-    width: 100%;
-  }
-
-  /* ==========================================================================
-     INDICADOR ZEN (MEDITACIÓN DEL SISTEMA)
-     ========================================================================== */
-  .zen-indicator {
-    display: flex;
+  .hud-brand {
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    padding: 0.4rem 0.8rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(255,255,255,0.05);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--panda-ceramic);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
-  .zen-text {
+  .brand-glyph {
+    color: var(--xeno-biolum);
+    font-size: 1.05rem;
+  }
+
+  .brand-sub {
+    color: var(--sacred-gold);
+    font-weight: 500;
+  }
+
+  .hud-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    list-style: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hud-nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .hud-nav-links a:hover,
+  .hud-nav-links a.is-active {
+    color: var(--xeno-biolum);
+  }
+
+  .hud-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .scale-switch,
+  .lang-switch {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: var(--radius-pill);
+    background: rgba(11, 21, 25, 0.9);
+    border: 1px solid var(--hull-border);
+  }
+
+  .scale-btn,
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.24rem 0.58rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .scale-btn.is-active,
+  .lang-btn.is-active {
+    background: rgba(46, 229, 157, 0.18);
+    color: var(--xeno-biolum);
+  }
+
+  .hud-ctrl-btn {
+    border: 1px solid var(--hull-border);
+    background: rgba(11, 21, 25, 0.86);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    padding: 0.26rem 0.58rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .hud-audio-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hud-audio-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.34rem;
+    min-width: 78px;
+  }
+
+  .audio-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+  }
+
+  .audio-eq i {
+    display: block;
+    width: 2px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 1px;
+    opacity: 0.55;
+  }
+
+  .hud-audio-trigger.is-active .audio-eq i {
+    opacity: 1;
+    animation: eqBar 1.1s ease-in-out infinite;
+  }
+
+  .hud-audio-trigger.is-active .audio-eq i:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+
+  .hud-audio-trigger.is-active .audio-eq i:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+
+  @keyframes eqBar {
+    0%, 100% { height: 3px; }
+    50% { height: 10px; }
+  }
+
+  .hud-audio-popover {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 95;
+    width: 274px;
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(46, 229, 157, 0.36);
+    background: rgba(6, 13, 17, 0.96);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 24px rgba(46, 229, 157, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .hud-audio-popover[hidden] {
+    display: none;
+  }
+
+  .audio-pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .audio-pop-title {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    color: var(--sacred-gold);
+  }
+
+  .audio-pop-status {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    padding: 0.12rem 0.42rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hull-border);
+    color: var(--text-muted);
+  }
+
+  .audio-pop-status.is-live {
+    border-color: rgba(46, 229, 157, 0.45);
+    color: var(--xeno-biolum);
+    background: rgba(46, 229, 157, 0.12);
+  }
+
+  .audio-pop-textures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+  }
+
+  .audio-tex-btn {
+    border: 1px solid var(--hull-border);
+    background: rgba(11, 21, 25, 0.85);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    padding: 0.34rem 0.25rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .audio-tex-btn.is-active,
+  .audio-tex-btn:hover {
+    border-color: var(--xeno-biolum);
+    color: var(--xeno-biolum);
+    background: rgba(46, 229, 157, 0.12);
+  }
+
+  .audio-pop-vol {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-secondary);
+  }
+
+  .audio-pop-vol input[type='range'] {
+    flex: 1;
+    accent-color: var(--xeno-biolum);
+    cursor: pointer;
+  }
+
+  .audio-power-btn {
+    border: 1px solid rgba(46, 229, 157, 0.38);
+    background: rgba(17, 94, 73, 0.28);
+    color: var(--panda-ceramic);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.42rem 0.65rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .audio-power-btn.is-live {
+    border-color: rgba(245, 176, 86, 0.45);
+    background: rgba(245, 176, 86, 0.14);
+    color: var(--cozy-amber);
+  }
+
+  .hud-ctrl-btn:hover,
+  .hud-ctrl-btn.is-active {
+    border-color: var(--xeno-biolum);
+    color: var(--xeno-biolum);
+  }
+
+  .hud-ctrl-btn.is-eco {
+    border-color: var(--cozy-amber);
+    color: var(--cozy-amber);
+  }
+
+  .hud-cmd-btn {
+    border-color: rgba(216, 179, 106, 0.38);
+    color: var(--sacred-gold);
+  }
+
+  .hud-mobile-toggle {
+    display: none;
+    border: 1px solid var(--hull-border);
+    background: rgba(11, 21, 25, 0.9);
+    color: var(--text-primary);
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--stardust);
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
   }
 
-  @keyframes breathe {
-    0%, 100% { transform: scale(0.8); opacity: 0.4; box-shadow: 0 0 0 rgba(212, 163, 115, 0); }
-    50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 8px var(--coffee-caramel); }
-  }
-
-  .breathing-circle {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--coffee-caramel);
-    animation: breathe 8s ease-in-out infinite;
-  }
-
-  /* ==========================================================================
-     CUERPO Y PIE DE PÁGINA
-     ========================================================================== */
   .page-wrapper {
     position: relative;
     z-index: 10;
-    min-height: calc(100vh - 160px);
-    display: flex;
-    flex-direction: column;
+    min-height: calc(100vh - 180px);
   }
 
-  .site-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    background: var(--space-matter);
-    padding: 2rem 0;
-    margin-top: auto;
+  .cabin-footer {
+    position: relative;
+    z-index: 10;
+    margin-top: 4rem;
+    border-top: 1px solid var(--hull-border);
+    background: rgba(6, 11, 14, 0.9);
+    padding: 2.25rem 1.25rem 2.5rem;
   }
 
-  .footer-content {
-    max-width: 1200px;
+  .footer-grid {
+    max-width: 1320px;
     margin: 0 auto;
-    text-align: center;
-    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
   }
 
-  .footer-text {
+  .footer-title {
     font-family: var(--font-mono);
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--xeno-biolum);
+    margin-bottom: 0.35rem;
   }
 
-  .copyright {
-    font-size: 0.8rem;
-    color: #52525b;
+  .footer-sub {
+    max-width: 48ch;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
   }
 
-  /* ==========================================================================
-     RESPONSIVIDAD MÓVIL
-     ========================================================================== */
-  @media (max-width: 768px) {
-    .main-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    
-    .nav-content {
-      padding: 0.5rem 0.75rem;
-      gap: 0.5rem;
-    }
-    
-    .brand {
-      flex: 0 0 auto;
-    }
-    
-    .icon {
-      font-size: 1.1rem;
-    }
-    
-    .logo-text {
-      font-size: 0.75rem;
-    }
-    
-    .logo-text span {
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--sacred-gold);
+  }
+
+  .footer-copy {
+    max-width: 1320px;
+    margin: 1.5rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(244, 244, 240, 0.06);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1320px) {
+    .brand-sub {
       display: none;
     }
-    
-    .nav-links {
+
+    .hud-nav-links {
+      gap: 0.78rem;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .hud-inner {
+      flex-wrap: wrap;
+    }
+
+    .hud-mobile-toggle {
+      display: inline-flex;
+      margin-left: auto;
+    }
+
+    .hud-nav {
+      width: 100%;
+      order: 4;
+    }
+
+    .hud-nav-links {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.75rem 0 0.25rem;
+      border-top: 1px solid var(--hull-border);
+    }
+
+    .hud-nav-links.is-open {
       display: flex;
-      gap: 0.25rem;
-      flex-wrap: nowrap;
-      justify-content: flex-end;
     }
-    
-    .nav-links li {
-      display: inline-block;
+
+    .hud-controls {
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: flex-start;
     }
-    
-    .nav-links a {
-      font-size: 0.6rem;
-      padding: 0.3rem 0.4rem;
-      letter-spacing: 0;
-      white-space: nowrap;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 6px;
-      transition: all 0.2s ease;
-    }
-    
-    .nav-links a:hover {
-      background: rgba(0, 242, 255, 0.15);
-      border-color: var(--ai-cyan);
-      color: var(--ai-cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
-    }
-    
-    .nav-links a::after {
-      display: none;
-    }
-    
-    .zen-indicator {
-      display: none;
+
+    .hud-audio-popover {
+      left: 0;
+      right: auto;
     }
   }
-  
+
   @media (max-width: 480px) {
-    .logo-text {
-      font-size: 0.65rem;
-    }
-    
-    .nav-links a {
-      font-size: 0.55rem;
-      padding: 0.25rem 0.35rem;
+    .hud-audio-popover {
+      position: fixed;
+      top: 98px;
+      left: 0.75rem;
+      right: 0.75rem;
+      width: auto;
+      max-width: 340px;
     }
   }
 </style>

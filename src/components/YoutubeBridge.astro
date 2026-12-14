@@ -1,0 +1,381 @@
+---
+import { YOUTUBE_CHANNELS, YOUTUBE_TRANSMISSIONS } from '../data/youtube';
+---
+
+<section id="transmisiones" class="yt-section" aria-labelledby="yt-heading">
+  <div class="yt-header">
+    <div>
+      <span class="mono-tag" data-i18n="yt.eyebrow">// ESTUDIO AUDIOVISUAL · DOS ECOSISTEMAS COMPLEMENTARIOS</span>
+      <h2 id="yt-heading" class="section-title">
+        <span data-i18n="yt.heading_a">Estudio Audiovisual:</span> <span class="text-gradient">@Oculaverse &amp; @Plantacerium</span>
+      </h2>
+      <p class="section-lead" data-i18n="yt.lead">
+        Rigor óptico de producción en <code>@Oculaverse</code> y experimentación abierta sin domesticar en <code>@Plantacerium</code>. Dos frecuencias distintas para enseñar el resultado final y el barro creativo del laboratorio.
+      </p>
+    </div>
+  </div>
+
+  <!-- DUAL YOUTUBE CHANNEL SPOTLIGHT CARDS -->
+  <div class="yt-channel-spotlight">
+    {YOUTUBE_CHANNELS.map((ch) => {
+      const chKey = ch.handle === '@Oculaverse' ? 'oculaverse' : 'plantacerium';
+      return (
+        <article class="channel-card cabin-panel card-3d" style={`--ch-accent: ${ch.accentColor}`}>
+          <div class="channel-top">
+            <img src={ch.avatarUrl} alt={`Canal ${ch.handle}`} class="channel-avatar" loading="lazy" />
+            <div class="channel-ident">
+              <div class="channel-handle-row">
+                <span class="channel-handle">{ch.handle}</span>
+                <span class="channel-identity-badge" data-i18n={`yt.ch_${chKey}_badge`}>{ch.identityBadge}</span>
+              </div>
+              <h3 class="channel-name">{ch.name}</h3>
+              <p class="channel-tagline" data-i18n={`yt.ch_${chKey}_tagline`}>{ch.tagline}</p>
+            </div>
+          </div>
+
+          <p class="channel-focus" data-i18n={`yt.ch_${chKey}_focus`}>{ch.focus}</p>
+
+          <ul class="channel-highlights">
+            {ch.highlights.map((item, hIdx) => (
+              <li data-i18n={`yt.ch_${chKey}_h${hIdx + 1}`}>{item}</li>
+            ))}
+          </ul>
+
+          <div class="channel-topics">
+            {ch.topics.map((t) => (
+              <span class="channel-topic-pill">{t}</span>
+            ))}
+          </div>
+
+          <div class="channel-cta-row">
+            <a href={ch.url} target="_blank" rel="noopener noreferrer" class="btn-primary channel-btn" data-i18n={`yt.ch_${chKey}_cta`}>
+              ▶ Explorar {ch.handle} en YouTube
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- TWO FULL 4-CARD ROWS (8 SHOWCASE CARDS, NO EMBEDDED IFRAME) -->
+  <div class="yt-grid" aria-label="Archivo visual de ocho producciones y experimentos">
+    {YOUTUBE_TRANSMISSIONS.map((item, idx) => (
+      <article class="yt-card cabin-panel card-3d">
+        <a
+          href={item.channelUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="yt-poster-link"
+        >
+          <img
+            src={item.posterUrl}
+            alt={item.title}
+            loading="lazy"
+            class="yt-thumb"
+          />
+          <span class="yt-poster-overlay">
+            <span class="yt-poster-badge">▶ {item.channelHandle}</span>
+          </span>
+        </a>
+
+        <div class="yt-body">
+          <div class="yt-meta-row">
+            <span class="mono-tag" data-i18n={`yt.card_${idx}_cat`}>{item.category}</span>
+            <span class="yt-handle">{item.channelHandle}</span>
+          </div>
+          <h3 class="yt-title" data-i18n={`yt.card_${idx}_title`}>{item.title}</h3>
+          <p class="yt-summary" data-i18n={`yt.card_${idx}_sum`}>{item.summary}</p>
+
+          <div class="yt-links">
+            <a href={item.channelUrl} target="_blank" rel="noopener noreferrer" class="repo-btn">
+              YouTube ↗
+            </a>
+            {item.relatedRoute && (
+              <a href={item.relatedRoute} class="repo-btn repo-btn-accent" data-i18n={`yt.card_${idx}_rel`}>
+                {item.relatedLabel || 'Explorar'}
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .yt-section {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .yt-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    margin: 0.35rem 0 0.45rem;
+  }
+
+  .section-lead {
+    max-width: 72ch;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .section-lead code {
+    font-family: var(--font-mono);
+    color: var(--xeno-biolum);
+  }
+
+  /* Dual Channel Spotlight */
+  .yt-channel-spotlight {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .channel-card {
+    padding: 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    border-top: 2px solid var(--ch-accent, var(--xeno-biolum));
+    background:
+      radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--ch-accent, #2EE59D) 14%, transparent), transparent 52%),
+      var(--hull-glass);
+  }
+
+  .channel-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .channel-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--ch-accent, var(--xeno-biolum));
+    flex-shrink: 0;
+  }
+
+  .channel-ident {
+    min-width: 0;
+  }
+
+  .channel-handle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+  }
+
+  .channel-handle {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ch-accent, var(--xeno-biolum));
+  }
+
+  .channel-identity-badge {
+    padding: 0.14rem 0.52rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--ch-accent, #2EE59D) 45%, transparent);
+    background: color-mix(in srgb, var(--ch-accent, #2EE59D) 10%, rgba(6, 11, 14, 0.85));
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    color: var(--panda-ceramic);
+  }
+
+  .channel-name {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0.22rem 0 0.15rem;
+  }
+
+  .channel-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .channel-focus {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .channel-highlights {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    font-size: 0.84rem;
+    color: var(--panda-ceramic);
+    flex: 1;
+  }
+
+  .channel-highlights li::marker {
+    color: var(--ch-accent, var(--xeno-biolum));
+  }
+
+  .channel-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .channel-topic-pill {
+    padding: 0.2rem 0.58rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(244, 244, 240, 0.12);
+    background: rgba(6, 11, 14, 0.75);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+  }
+
+  .channel-cta-row {
+    display: flex;
+    padding-top: 0.35rem;
+  }
+
+  .channel-btn {
+    border-color: var(--ch-accent, var(--xeno-biolum));
+  }
+
+  /* 2 Rows x 4 Columns on Desktop */
+  .yt-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .yt-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .yt-poster-link {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    display: block;
+    background: #060B0E;
+    border-bottom: 1px solid var(--hull-border);
+  }
+
+  .yt-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .yt-poster-link:hover .yt-thumb {
+    transform: scale(1.04);
+  }
+
+  .yt-poster-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.6rem;
+    background: linear-gradient(180deg, transparent 45%, rgba(6, 11, 14, 0.86) 100%);
+  }
+
+  .yt-poster-badge {
+    padding: 0.24rem 0.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(46, 229, 157, 0.55);
+    background: rgba(6, 11, 14, 0.85);
+    color: var(--panda-ceramic);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .yt-body {
+    padding: 1rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .yt-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .yt-handle {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--sacred-gold);
+  }
+
+  .yt-title {
+    font-size: 0.98rem;
+    line-height: 1.32;
+  }
+
+  .yt-summary {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .yt-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-top: 0.45rem;
+  }
+
+  .repo-btn {
+    padding: 0.32rem 0.62rem;
+    border-radius: 6px;
+    border: 1px solid var(--hull-border);
+    background: rgba(6, 11, 14, 0.75);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-decoration: none;
+  }
+
+  .repo-btn:hover {
+    border-color: var(--xeno-biolum);
+    color: var(--xeno-biolum);
+  }
+
+  .repo-btn-accent {
+    border-color: rgba(216, 179, 106, 0.45);
+    color: var(--sacred-gold);
+  }
+
+  @media (max-width: 1120px) {
+    .yt-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .yt-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

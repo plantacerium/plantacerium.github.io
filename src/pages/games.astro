@@ -1,0 +1,809 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface ShowcaseGame {
+  num: string;
+  slug: string;
+  category: 'optica' | 'bio';
+  badgeClass: 'badge-emerald' | 'badge-amber' | 'badge-gold';
+  badgeLabel: string;
+  title: string;
+  sub: string;
+  desc: string;
+  pillars: Array<{ label: string; text: string }>;
+  stack: string;
+  image: string;
+  imageAlt: string;
+  repoUrl: string;
+  blogUrl?: string;
+}
+
+const expandedGames: ShowcaseGame[] = [
+  {
+    num: '04',
+    slug: 'GoLuminamics',
+    category: 'optica',
+    badgeClass: 'badge-emerald',
+    badgeLabel: '04 · ÓPTICA LÁSER SOBRE GO · MCTS',
+    title: 'GoLuminamics',
+    sub: 'Reimagina el Go clásico rompiendo su estaticidad con haces coherentes y espejos',
+    desc: 'Las piedras ya no se limitan a ocupar intersecciones pasivas: emiten, reflejan y dividen rayos láser mediante prismas en tiempo real o por turnos. Un motor MCTS evalúa cadenas enteras de rebotes antes de colocar cada piedra.',
+    pillars: [
+      { label: 'Física de Reflexión:', text: 'Una sola piedra rotada altera treinta casillas al propagar el haz por todo el tablero.' },
+      { label: 'Búsqueda MCTS:', text: 'Simulador Monte Carlo adaptado a capturas fotónicas y bloqueos de ruta.' },
+      { label: 'Lectura Espacial:', text: 'Entrena intuición geométrica más allá del conteo clásico de libertades.' },
+    ],
+    stack: 'Python · PySide6 · MCTS Optics',
+    image: '/assets/generated/card-goluminamics.jpg',
+    imageAlt: 'Arte clave de GoLuminamics: tablero de Go atravesado por láseres y prismas',
+    repoUrl: 'https://github.com/plantacerium/GoLuminamics',
+    blogUrl: '/blog/goluminamics-fisica-luz-tablero-go',
+  },
+  {
+    num: '05',
+    slug: 'GeoLuminamics',
+    category: 'optica',
+    badgeClass: 'badge-gold',
+    badgeLabel: '05 · FLUJO GEOMÉTRICO & LUZ',
+    title: 'GeoLuminamics',
+    sub: 'Polígonos dinámicos donde cada vértice refracta fotones hacia estados de equilibrio armónico',
+    desc: 'Laboratorio lúdico de geometría en movimiento: conecta polígonos resonantes para descomponer haces blancos en frecuencias complementarias hasta estabilizar constelaciones completas.',
+    pillars: [
+      { label: 'Geometría Activa:', text: 'Los ángulos entre aristas determinan el espectro de dispersión luminosa.' },
+      { label: 'Flow Sin Reloj:', text: 'Ritmo contemplativo centrado en el descubrimiento de simetrías ocultas.' },
+      { label: 'Nodos Armónicos:', text: 'Cada circuito cerrado dispara respuestas visuales y sonoras en tiempo real.' },
+    ],
+    stack: 'Python · Photon Geometry Engine',
+    image: '/assets/games/geoluminamics-art.svg',
+    imageAlt: 'Póster artístico de GeoLuminamics: prisma poligonal refractando haces luminosos',
+    repoUrl: 'https://github.com/plantacerium/GeoLuminamics',
+    blogUrl: '/blog/geoluminamics-gocurvicnamics-geometria-luz-curva',
+  },
+  {
+    num: '06',
+    slug: 'Gocurvicnamics',
+    category: 'optica',
+    badgeClass: 'badge-emerald',
+    badgeLabel: '06 · ESTRATEGIA CINÉTICA CURVA',
+    title: 'Gocurvicnamics',
+    sub: 'Combate estratégico sobre geodésicas donde la línea recta desaparece',
+    desc: 'Juego táctico de trayectorias curvas, órbitas y colisiones cinéticas en tiempo infinito. Cada piedra colocada deforma el campo gravitatorio local obligando a calcular rebotes sobre arcos elípticos.',
+    pillars: [
+      { label: 'Métrica Curva:', text: 'Trayectorias calculadas sobre campos no euclídeos continuos.' },
+      { label: 'Inercia Acumulada:', text: 'Las colisiones transfieren momento angular entre anillos concéntricos.' },
+      { label: 'Duelos Dinámicos:', text: 'Estrategia pura sin cuadrícula rígida ni límites artificiales.' },
+    ],
+    stack: 'JavaScript · Kinetic Curvature Engine',
+    image: '/assets/games/gocurvicnamics-art.svg',
+    imageAlt: 'Póster artístico de Gocurvicnamics: trayectorias curvas y piedras orbitales luminosas',
+    repoUrl: 'https://github.com/plantacerium/Gocurvicnamics',
+    blogUrl: '/blog/geoluminamics-gocurvicnamics-geometria-luz-curva',
+  },
+  {
+    num: '07',
+    slug: 'LuxLogicArena',
+    category: 'optica',
+    badgeClass: 'badge-amber',
+    badgeLabel: '07 · ARENA IA VS IA · PUZLES ÓPTICOS',
+    title: 'LuxLogicArena',
+    sub: 'Coliseo experimental donde dos inteligencias autónomas compiten desviando láseres',
+    desc: 'Entorno competitivo IA-vs-IA centrado en razonamiento espacial puro: dos agentes sitúan espejos, divisores y barreras en una cuadrícula óptica buscando iluminar objetivos antes que el rival bloquee el haz.',
+    pillars: [
+      { label: 'Benchmark Visual:', text: 'Permite observar directamente cómo piensa cada heurística sin cajas negras.' },
+      { label: 'Torneos Autónomos:', text: 'Agentes evalúan contramedidas ópticas en partidas reproducibles.' },
+      { label: 'Compuertas de Luz:', text: 'Combinatoria discreta acoplada a propagación física instantánea.' },
+    ],
+    stack: 'Python · AI vs AI Arena',
+    image: '/assets/games/luxlogicarena-art.svg',
+    imageAlt: 'Póster de LuxLogicArena: coliseo óptico con haces esmeralda y ámbar enfrentados',
+    repoUrl: 'https://github.com/plantacerium/LuxLogicArena',
+    blogUrl: '/blog/luxlogicarena-duelos-opticos-ia-vs-ia',
+  },
+  {
+    num: '08',
+    slug: 'Codex-Lithos-Bioma',
+    category: 'bio',
+    badgeClass: 'badge-emerald',
+    badgeLabel: '08 · BIO-SIMULACIÓN · PHYSARUM SDF',
+    title: 'Codex Lithos-Bioma',
+    sub: 'Quimiotaxis viva de Physarum polycephalum sobre shaders SDF en hardware local',
+    desc: 'Simulación orgánica interactiva que acopla colonias de moho mucilaginoso con campos de distancia con signo en GLSL 330 Core. Coloca nutrientes u obstáculos térmicos y observa cómo el organismo traza redes más eficientes que el transporte urbano.',
+    pillars: [
+      { label: 'Miles de Agentes:', text: 'Feromonas químicas evolucionando en GPU local sin nube.' },
+      { label: 'Terreno Oscuro SDF:', text: 'Geometría lítica calculada mediante funciones de distancia continuas.' },
+      { label: 'Morfogénesis Viva:', text: 'La red se poda sola cuando desaparece una fuente de energía.' },
+    ],
+    stack: 'GLSL 330 Core · Python · Turso Local',
+    image: '/assets/generated/card-codex-bioma.jpg',
+    imageAlt: 'Arte clave de Codex Lithos-Bioma: red dorada de Physarum sobre relieve oscuro',
+    repoUrl: 'https://github.com/plantacerium',
+    blogUrl: '/blog/termodinamica-pensamiento-morfogenesis-bio',
+  },
+  {
+    num: '09',
+    slug: 'ResonantPlanet',
+    category: 'bio',
+    badgeClass: 'badge-gold',
+    badgeLabel: '09 · BIÓSFERA SÓNICA INTERACTIVA',
+    title: 'ResonantPlanet',
+    sub: 'Tu voz, tu música y tus textos esculpen cordilleras vivas en un mundo orbital',
+    desc: 'Experiencia lúdica y neuroacústica donde cada frecuencia de audio y patrón rítmico levanta estratos geológicos, mareas bioluminiscentes y atmósferas cambiantes sobre un planeta propio.',
+    pillars: [
+      { label: 'Análisis Espectral:', text: 'Bandas FFT transforman graves en dorsales tectónicas y agudos en auroras.' },
+      { label: 'Semilla Textual:', text: 'Frases y poemas generan variaciones topográficas reproducibles.' },
+      { label: 'Estado Meditativo:', text: 'Diseñado para contemplación audiovisual sin barras de puntuación estresantes.' },
+    ],
+    stack: 'WebGL · Web Audio API · Geología Sónica',
+    image: '/assets/games/resonantplanet-art.svg',
+    imageAlt: 'Póster artístico de ResonantPlanet: planeta bioluminiscente esculpido por ondas sonoras',
+    repoUrl: 'https://github.com/plantacerium/ResonantPlanet',
+    blogUrl: '/blog/resonant-planet-geologia-sonica-interactiva',
+  },
+  {
+    num: '10',
+    slug: 'Metamorphic-Resonance-Human-Language-Gamers',
+    category: 'bio',
+    badgeClass: 'badge-amber',
+    badgeLabel: '10 · JUEGO COGNITIVO & CONSCIENCIA 3×3',
+    title: 'Metamorphic Resonance (MRHLG)',
+    sub: 'Aventura dialéctica y módulos de memoria JSON contra los sesgos cognitivos',
+    desc: 'Ecosistema híbrido entre videojuego conversacional, práctica meditativa: los jugadores navegan dilemas filosóficos junto a nueve personalidades sintéticas que retan cualquier certeza cómoda.',
+    pillars: [
+      { label: 'Tablero 3×3:', text: 'Tesis, Antítesis y Síntesis jugando simultáneamente sobre cada decisión.' },
+      { label: 'Memoria Abierta:', text: 'Estado persistido en módulos JSON legibles e inspeccionables.' },
+      { label: 'Lenguaje Vivo:', text: 'Convierte la conversación estratégica en mecánica central de progreso.' },
+    ],
+    stack: 'JavaScript · Memory Modules JSON · Dialéctica IA',
+    image: '/assets/games/mrhlg-art.svg',
+    imageAlt: 'Póster de Metamorphic Resonance MRHLG: mosaico dialéctico 3x3 Tesis Síntesis Antítesis',
+    repoUrl: 'https://github.com/plantacerium/Metamorphic-Resonance-Human-Language-Gamers',
+    blogUrl: '/blog/orquestando-el-caos-llm',
+  },
+];
+---
+
+<Layout
+  title="Games Hangar: Sylva Tectonica, Swarms Strategists (Godot) & Octochron | Plantacerium"
+  description="Hangar completo de 10 videojuegos y simulaciones lúdicas de Plantacerium con arte propio: Sylva Tectonica y Swarms Strategists en Godot, Octochron 3D, GoLuminamics, GeoLuminamics, Gocurvicnamics, LuxLogicArena, Codex Lithos-Bioma, ResonantPlanet y MRHLG."
+>
+  <main class="games-main">
+    <!-- HANGAR HEADER -->
+    <header class="games-hero cabin-panel">
+      <span class="mono-tag">// HANGAR DE JUEGOS · 10 MUNDOS JUGABLES CON ARTE PROPIO</span>
+      <h1 class="games-title">
+        Sylva Tectonica · Swarms Strategists · <span class="text-gradient">Octochron</span>
+      </h1>
+      <p class="games-lead">
+        Trilogía principal y catálogo completo del ecosistema lúdico: estrategia geológica y videojuego de enjambres en <strong>Godot</strong>, vuelo orbital 3D conceptual, juegos de óptica láser y bio-simulaciones interactivas — cada título con protagonismo e identidad visual propia.
+      </p>
+
+      <div class="trilogy-tabs" role="tablist" aria-label="Filtrar juegos del hangar">
+        <button type="button" role="tab" class="trilogy-tab is-active" aria-selected="true" data-game-filter="all">
+          Todo el Hangar (10)
+        </button>
+        <button type="button" role="tab" class="trilogy-tab" aria-selected="false" data-game-filter="trilogy">
+          Trilogía Principal (3)
+        </button>
+        <button type="button" role="tab" class="trilogy-tab" aria-selected="false" data-game-filter="optica">
+          Saga Óptica &amp; Go (4)
+        </button>
+        <button type="button" role="tab" class="trilogy-tab" aria-selected="false" data-game-filter="bio">
+          Bio-Simulación &amp; Mundos (3)
+        </button>
+      </div>
+    </header>
+
+    <!-- 01. SYLVA TECTONICA -->
+    <section id="sylva-tectonica" class="game-block cabin-panel" data-game-section="trilogy" data-robot-repo="sylva-tectonica">
+      <div class="game-grid">
+        <div class="game-media">
+          <img
+            src="/assets/generated/game-sylva-tectonica.jpg"
+            alt="Arte clave de Sylva Tectonica: tablero geológico hexagonal con fallas de magma"
+            class="game-key-art"
+          />
+          <span class="game-badge badge-amber">01 · GODOT 3D · ESTRATEGIA GEOLÓGICA</span>
+        </div>
+
+        <div class="game-copy">
+          <h2>Sylva Tectonica</h2>
+          <p class="game-sub">Videojuego de estrategia 3D por turnos en Godot donde el tablero es geología viva</p>
+          <p class="game-desc">
+            Cada movimiento de tropa y cada pulso sísmico alteran la elevación del mapa hexagonal. Eleva mesetas para ganar alcance con monolitos musgosos, o subduce placas rivales para abrir fallas geotérmicas en duelos humano-vs-IA e IA-vs-IA.
+          </p>
+
+          <ul class="game-pillars">
+            <li><strong>Relieve mutable:</strong> Conservación física de altura entre placas contiguas.</li>
+            <li><strong>Duelos IA vs IA:</strong> Perfiles tácticos opuestos (Tectónica Expansiva vs Cristalina).</li>
+            <li><strong>Ecosistema vivo:</strong> Cristales y vegetación bioluminiscente acoplados a estabilidad térmica.</li>
+          </ul>
+
+          <div class="mini-sim-box">
+            <div class="mini-sim-head">
+              <span class="mono-tag">// SIMULADOR TECTÓNICO 3×3 (CLIC PARA ELEVAR / SUBDUCIR)</span>
+              <span id="tectonic-resonance" class="sim-metric">Resonancia: 0.42 Hz</span>
+            </div>
+            <div id="tectonic-grid" class="tectonic-grid" role="group" aria-label="Tablero tectónico interactivo">
+              {[2, 1, 0, 1, 3, 1, 0, 2, 1].map((h, i) => (
+                <button type="button" class="tectonic-hex" data-hex-idx={i} data-height={h}>
+                  <span class="hex-id">P{i + 1}</span>
+                  <strong class="hex-val">+{h}m</strong>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <a href="/blog/sylva-tectonica-estrategia-geologica-godot" class="btn-primary">
+              Leer Bitácora Técnica
+            </a>
+            <a href="https://github.com/plantacerium" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              Ver en GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. SWARMS STRATEGISTS (GODOT) -->
+    <section id="swarms-strategists" class="game-block cabin-panel" data-game-section="trilogy" data-robot-repo="swarms-strategists">
+      <div class="game-grid game-grid-reverse">
+        <div class="game-media">
+          <img
+            src="/assets/generated/game-swarms-strategists.jpg"
+            alt="Arte clave de Swarms Strategists: videojuego de enjambres en Godot"
+            class="game-key-art"
+          />
+          <span class="game-badge badge-emerald">02 · GODOT · VIDEOJUEGO DE ENJAMBRES</span>
+        </div>
+
+        <div class="game-copy">
+          <h2>Swarms Strategists</h2>
+          <p class="game-sub">Videojuego táctico de enjambres hecho en Godot con escuadrones autónomos y coaliciones IA</p>
+          <p class="game-desc">
+            Construido sobre <strong>Godot</strong> (<code>MultiMeshInstance3D</code> y simulación espacial en GDScript para cientos de unidades a 60 FPS): en lugar de micro-gestionar unidad por unidad, defines doctrina y prioridades mientras tus flotas alternan entre defensa hexagonal, rutas <em>Physarum</em> y anillos orbitales.
+          </p>
+
+          <ul class="game-pillars">
+            <li><strong>Motor Godot en tiempo real:</strong> Instanciación masiva y fuerzas vectoriales de flotilla sin caídas de frame.</li>
+            <li><strong>Dialéctica Tesis–Síntesis–Antítesis:</strong> Sub-agentes evalúan presión ofensiva, logística y consenso.</li>
+            <li><strong>Coaliciones emergentes:</strong> Escuadrones reconfiguran geometría y pactan corredores ante amenazas dinámicas.</li>
+          </ul>
+
+          <div class="mini-sim-box">
+            <div class="mini-sim-head">
+              <span class="mono-tag">// SIMULADOR DE FORMACIÓN DE ENJAMBRE</span>
+              <div class="swarm-mode-btns">
+                <button type="button" class="sim-btn is-active" data-swarm-mode="hex">Hexágono</button>
+                <button type="button" class="sim-btn" data-swarm-mode="physarum">Physarum</button>
+                <button type="button" class="sim-btn" data-swarm-mode="orbit">Órbita</button>
+              </div>
+            </div>
+            <svg id="swarm-sim-svg" viewBox="0 0 360 130" class="swarm-sim-svg" aria-label="Visualización de formación de enjambre">
+              <g id="swarm-links" stroke="#2EE59D" stroke-opacity="0.32" stroke-width="1"></g>
+              <g id="swarm-nodes"></g>
+            </svg>
+          </div>
+
+          <div class="game-actions">
+            <a href="/blog/swarms-strategists-tactica-multiagente" class="btn-primary">
+              Leer Arquitectura en Godot
+            </a>
+            <a href="/#constelacion" class="btn-ghost">
+              Abrir en CLI
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. OCTOCHRON (CONCEPT ART & VIDEO ONLY) -->
+    <section id="octochron" class="game-block cabin-panel" data-game-section="trilogy" data-robot-repo="octochron">
+      <div class="game-grid">
+        <div class="game-media">
+          <div class="octo-video-wrap">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="/assets/Octochron/Avatar_flying_through_deep_space_202608161404.jpeg"
+              class="octo-video"
+            >
+              <source src="/assets/Octochron/Avatar_flying_and_shooting_prisms_202608161415_1080.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="octo-thumbs">
+            <img src="/assets/Octochron/Avatar_flying_through_deep_space_202608161404.jpeg" alt="Octochron concepto espacial" loading="lazy" />
+            <img src="/assets/Octochron/Avatar_aiming_biomechanical_arms_202608161407.jpeg" alt="Octochron concepto avatar de 8 brazos" loading="lazy" />
+          </div>
+          <span class="game-badge badge-gold">03 · ORBITAL 3D · ARTE CONCEPTUAL &amp; 8-ARM MUDRAS</span>
+        </div>
+
+        <div class="game-copy">
+          <h2>Octochron: The Radiant Weaver</h2>
+          <p class="game-sub">Acción arcade orbital y rail-shooter cinematográfico sobre megaestructuras</p>
+          <p class="game-desc">
+            Pilota un avatar biomecánico de ocho brazos articulados a través de auroras atmosféricas y campos de prismas. Alterna entre vuelo geodésico de alta velocidad y anclaje magnético 360° sobre megaestructuras planetarias.
+          </p>
+
+          <ul class="game-pillars">
+            <li><strong>Vuelo Geodésico (Modo 1):</strong> Esquiva asteroides y controla inercia sobre raíles orbitales.</li>
+            <li><strong>Anclaje Táctico (Modo 2):</strong> Brazos inferiores estabilizan mientras los superiores rotan 360°.</li>
+            <li><strong>Mudras de 8 Brazos:</strong> Convergencia de extremidades para disparar el Rayo Cuántico.</li>
+          </ul>
+
+          <div class="game-actions">
+            <a href="/octochron" class="btn-primary">
+              Lanzar Experiencia 3D Completa (/octochron) →
+            </a>
+            <a href="/#transmisiones" class="btn-ghost">
+              Ver en Estudio YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04..10 PROTAGONIST EXPANDED SHOWCASES FOR EVERY REMAINING GAME -->
+    {expandedGames.map((g, idx) => (
+      <section
+        id={g.slug.toLowerCase()}
+        class="game-block cabin-panel"
+        data-game-section={g.category}
+        data-robot-repo={g.slug.toLowerCase()}
+      >
+        <div class={`game-grid ${idx % 2 === 0 ? 'game-grid-reverse' : ''}`}>
+          <div class="game-media">
+            <img src={g.image} alt={g.imageAlt} loading="lazy" class="game-key-art" />
+            <span class={`game-badge ${g.badgeClass}`}>{g.badgeLabel}</span>
+          </div>
+
+          <div class="game-copy">
+            <span class="mono-tag">{g.stack}</span>
+            <h2>{g.title}</h2>
+            <p class="game-sub">{g.sub}</p>
+            <p class="game-desc">{g.desc}</p>
+
+            <ul class="game-pillars">
+              {g.pillars.map((p) => (
+                <li>
+                  <strong>{p.label}</strong> {p.text}
+                </li>
+              ))}
+            </ul>
+
+            <div class="game-actions">
+              {g.blogUrl && (
+                <a href={g.blogUrl} class="btn-primary">
+                  Leer Bitácora Técnica →
+                </a>
+              )}
+              <a href={g.repoUrl} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                Ver en GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<script>
+  let gamesAbort: AbortController | null = null;
+
+  function initGamesHangar() {
+    gamesAbort?.abort();
+    gamesAbort = new AbortController();
+    const { signal } = gamesAbort;
+
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-game-filter]');
+    const sections = document.querySelectorAll<HTMLElement>('[data-game-section]');
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        'click',
+        () => {
+          const f = tab.dataset.gameFilter || 'all';
+          tabs.forEach((t) => {
+            const act = t === tab;
+            t.classList.toggle('is-active', act);
+            t.setAttribute('aria-selected', String(act));
+          });
+          sections.forEach((sec) => {
+            sec.hidden = !(f === 'all' || sec.dataset.gameSection === f);
+          });
+        },
+        { signal }
+      );
+    });
+
+    const hexButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hex-idx]'));
+    const resonanceEl = document.getElementById('tectonic-resonance');
+    const syncBoard = () => {
+      let sum = 0;
+      let maxDiff = 0;
+      const heights = hexButtons.map((b) => Number(b.dataset.height || 0));
+      heights.forEach((h, i) => {
+        sum += h;
+        if (i > 0) maxDiff = Math.max(maxDiff, Math.abs(h - heights[i - 1]));
+        const btn = hexButtons[i];
+        const valEl = btn.querySelector('.hex-val');
+        if (valEl) valEl.textContent = `${h >= 0 ? '+' : ''}${h}m`;
+        btn.classList.toggle('is-peak', h >= 3);
+        btn.classList.toggle('is-rift', h < 0);
+      });
+      if (resonanceEl) {
+        const hz = (0.28 + (sum + maxDiff * 2) * 0.04).toFixed(2);
+        resonanceEl.textContent = `Resonancia: ${hz} Hz · Δmax ${maxDiff}m`;
+      }
+    };
+
+    hexButtons.forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          const cur = Number(btn.dataset.height || 0);
+          const next = cur >= 3 ? -1 : cur + 1;
+          btn.dataset.height = String(next);
+          syncBoard();
+        },
+        { signal }
+      );
+    });
+    syncBoard();
+
+    const nodesGroup = document.getElementById('swarm-nodes');
+    const linksGroup = document.getElementById('swarm-links');
+    const modeBtns = document.querySelectorAll<HTMLButtonElement>('[data-swarm-mode]');
+
+    const renderSwarm = (mode: 'hex' | 'physarum' | 'orbit') => {
+      if (!nodesGroup || !linksGroup) return;
+      const pts: Array<{ x: number; y: number; leader?: boolean }> = [];
+
+      if (mode === 'hex') {
+        const cx = 180;
+        const cy = 65;
+        pts.push({ x: cx, y: cy, leader: true });
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          pts.push({ x: cx + Math.cos(a) * 44, y: cy + Math.sin(a) * 34 });
+          pts.push({ x: cx + Math.cos(a + 0.35) * 86, y: cy + Math.sin(a + 0.35) * 48 });
+        }
+      } else if (mode === 'physarum') {
+        pts.push(
+          { x: 48, y: 65, leader: true },
+          { x: 118, y: 34 },
+          { x: 132, y: 94 },
+          { x: 184, y: 62, leader: true },
+          { x: 245, y: 28 },
+          { x: 256, y: 98 },
+          { x: 314, y: 64, leader: true },
+          { x: 90, y: 64 },
+          { x: 215, y: 45 },
+          { x: 284, y: 48 }
+        );
+      } else {
+        const cx = 180;
+        const cy = 65;
+        pts.push({ x: cx, y: cy, leader: true });
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          const rX = i % 2 === 0 ? 112 : 66;
+          const rY = i % 2 === 0 ? 48 : 30;
+          pts.push({ x: cx + Math.cos(a) * rX, y: cy + Math.sin(a) * rY });
+        }
+      }
+
+      let linkSvg = '';
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dist = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+          if (dist < 78) {
+            linkSvg += `<line x1="${pts[i].x.toFixed(1)}" y1="${pts[i].y.toFixed(1)}" x2="${pts[j].x.toFixed(1)}" y2="${pts[j].y.toFixed(1)}" />`;
+          }
+        }
+      }
+      linksGroup.innerHTML = linkSvg;
+
+      nodesGroup.innerHTML = pts
+        .map(
+          (p) =>
+            `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.leader ? 5.5 : 3.6}" fill="${p.leader ? '#F5B056' : '#2EE59D'}" />`
+        )
+        .join('');
+    };
+
+    modeBtns.forEach((b) => {
+      b.addEventListener(
+        'click',
+        () => {
+          const mode = (b.dataset.swarmMode as 'hex' | 'physarum' | 'orbit') || 'hex';
+          modeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+          renderSwarm(mode);
+        },
+        { signal }
+      );
+    });
+    renderSwarm('hex');
+  }
+
+  initGamesHangar();
+  document.addEventListener('astro:page-load', initGamesHangar);
+  document.addEventListener('astro:before-swap', () => {
+    gamesAbort?.abort();
+    gamesAbort = null;
+  });
+</script>
+
+<style>
+  .games-main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .games-hero {
+    padding: 2rem;
+  }
+
+  .games-title {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    margin: 0.4rem 0 0.6rem;
+  }
+
+  .games-lead {
+    max-width: 72ch;
+    color: var(--text-secondary);
+    margin-bottom: 1.35rem;
+  }
+
+  .trilogy-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .trilogy-tab {
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hull-border);
+    background: rgba(6, 11, 14, 0.78);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .trilogy-tab.is-active,
+  .trilogy-tab:hover {
+    border-color: var(--xeno-biolum);
+    color: var(--xeno-biolum);
+    background: rgba(46, 229, 157, 0.12);
+  }
+
+  .game-block {
+    padding: 1.75rem;
+  }
+
+  .game-block[hidden] {
+    display: none;
+  }
+
+  .game-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .game-grid-reverse .game-media {
+    order: 2;
+  }
+
+  .game-media {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .game-key-art {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hull-border);
+    display: block;
+    background: #060B0E;
+  }
+
+  .game-badge {
+    align-self: flex-start;
+    padding: 0.28rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    border: 1px solid;
+    background: rgba(6, 11, 14, 0.85);
+  }
+
+  .badge-amber { border-color: rgba(245, 176, 86, 0.5); color: var(--cozy-amber); }
+  .badge-emerald { border-color: rgba(46, 229, 157, 0.5); color: var(--xeno-biolum); }
+  .badge-gold { border-color: rgba(216, 179, 106, 0.55); color: var(--sacred-gold); }
+
+  .game-copy h2 {
+    font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+    margin: 0.25rem 0 0.3rem;
+  }
+
+  .game-sub {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--sacred-gold);
+    margin-bottom: 0.85rem;
+  }
+
+  .game-desc {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .game-desc code {
+    font-family: var(--font-mono);
+    color: var(--xeno-biolum);
+  }
+
+  .game-pillars {
+    margin: 0 0 1.2rem 1.15rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .game-pillars li {
+    margin-bottom: 0.4rem;
+  }
+
+  .mini-sim-box {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(6, 11, 14, 0.82);
+    border: 1px solid var(--hull-border);
+    margin-bottom: 1.2rem;
+  }
+
+  .mini-sim-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .sim-metric {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cozy-amber);
+  }
+
+  .tectonic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .tectonic-hex {
+    padding: 0.55rem;
+    border-radius: 8px;
+    border: 1px solid rgba(245, 176, 86, 0.32);
+    background: rgba(16, 32, 38, 0.72);
+    color: var(--panda-ceramic);
+    font-family: var(--font-mono);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .tectonic-hex:hover {
+    transform: translateY(-2px);
+    border-color: var(--cozy-amber);
+  }
+
+  .tectonic-hex.is-peak {
+    border-color: var(--xeno-biolum);
+    background: rgba(17, 94, 73, 0.45);
+  }
+
+  .tectonic-hex.is-rift {
+    border-color: #f87171;
+    background: rgba(127, 29, 29, 0.35);
+  }
+
+  .hex-id {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .swarm-mode-btns {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .sim-btn {
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hull-border);
+    background: rgba(11, 21, 25, 0.85);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    cursor: pointer;
+  }
+
+  .sim-btn.is-active {
+    border-color: var(--xeno-biolum);
+    color: var(--xeno-biolum);
+  }
+
+  .swarm-sim-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: rgba(4, 8, 10, 0.7);
+    border-radius: 8px;
+    border: 1px solid rgba(46, 229, 157, 0.16);
+  }
+
+  .octo-video-wrap {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(216, 179, 106, 0.42);
+    background: #04080A;
+  }
+
+  .octo-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+  }
+
+  .octo-thumbs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .octo-thumbs img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--hull-border);
+    display: block;
+  }
+
+  .game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  @media (max-width: 920px) {
+    .game-grid,
+    .game-grid-reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .game-grid-reverse .game-media {
+      order: 0;
+    }
+  }
+</style>

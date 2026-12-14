@@ -1,0 +1,151 @@
+---
+// Client-side PNG Signal Card Exporter Modal
+---
+
+<dialog
+  id="signal-card-dialog"
+  class="signal-card-dialog cabin-panel"
+  transition:persist="signal-card-dialog"
+  aria-labelledby="signal-card-title"
+>
+  <div class="signal-modal-header">
+    <div>
+      <span class="mono-tag">// EXPORTADOR DE SEÑAL (1200×630 PNG)</span>
+      <h2 id="signal-card-title" class="signal-modal-title">Tarjeta Visual de Cabina</h2>
+    </div>
+    <button type="button" id="signal-card-close" class="btn-ghost" aria-label="Cerrar exportador">
+      Cerrar
+    </button>
+  </div>
+
+  <div class="signal-canvas-wrap">
+    <canvas id="signal-card-canvas" class="signal-card-canvas"></canvas>
+  </div>
+
+  <div class="signal-modal-actions">
+    <button type="button" id="signal-card-download" class="btn-primary">
+      Descargar PNG
+    </button>
+    <button type="button" id="signal-card-copy" class="btn-ghost">
+      Copiar cita
+    </button>
+    <span id="signal-card-status" class="mono-tag" aria-live="polite"></span>
+  </div>
+</dialog>
+
+<script>
+  import { onCabinEvent, type CabinSignalDetail } from '../lib/cabin-bus';
+  import { renderSignalCard, type SignalCardPayload } from '../lib/signal-card';
+
+  function mountSignalModal() {
+    const dialog = document.getElementById('signal-card-dialog') as HTMLDialogElement | null;
+    const canvas = document.getElementById('signal-card-canvas') as HTMLCanvasElement | null;
+    const closeBtn = document.getElementById('signal-card-close');
+    const downloadBtn = document.getElementById('signal-card-download');
+    const copyBtn = document.getElementById('signal-card-copy');
+    const statusEl = document.getElementById('signal-card-status');
+
+    if (!dialog || !canvas || dialog.dataset.bound === '1') return;
+    dialog.dataset.bound = '1';
+
+    let currentPayload: SignalCardPayload = {
+      text: 'No hace falta construir más grande para llegar más lejos; una semilla pesa menos que un gramo y levanta un bosque.',
+      source: 'Robot Cozy · Señal No Lineal',
+    };
+
+    onCabinEvent<CabinSignalDetail>('cabin:signal', (detail) => {
+      if (detail?.type !== 'open-card-exporter' || !detail.text) return;
+      currentPayload = {
+        text: detail.text,
+        source: detail.source || 'Cabina Plantacerium',
+        epistemicMode: detail.epistemicMode,
+      };
+      renderSignalCard(canvas, currentPayload);
+      if (statusEl) statusEl.textContent = '';
+      if (!dialog.open) dialog.showModal();
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (ev) => {
+      if (ev.target === dialog) dialog.close();
+    });
+
+    downloadBtn?.addEventListener('click', () => {
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `plantacerium-signal-${Date.now()}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = 'PNG descargado.';
+      }, 'image/png');
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(`"${currentPayload.text}" — ${currentPayload.source} (https://plantacerium.github.io)`);
+        if (statusEl) statusEl.textContent = 'Cita copiada al portapapeles.';
+      } catch {
+        if (statusEl) statusEl.textContent = 'No se pudo acceder al portapapeles.';
+      }
+    });
+  }
+
+  mountSignalModal();
+  document.addEventListener('astro:page-load', mountSignalModal);
+</script>
+
+<style>
+  .signal-card-dialog {
+    margin: auto;
+    width: min(860px, calc(100vw - 2rem));
+    padding: 1.35rem;
+    background: rgba(6, 11, 14, 0.96);
+    color: var(--text-primary);
+    border: 1px solid rgba(46, 229, 157, 0.35);
+    border-radius: var(--radius-lg);
+  }
+
+  .signal-card-dialog::backdrop {
+    background: rgba(3, 6, 8, 0.8);
+    backdrop-filter: blur(6px);
+  }
+
+  .signal-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .signal-modal-title {
+    font-size: 1.2rem;
+    margin-top: 0.2rem;
+  }
+
+  .signal-canvas-wrap {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--hull-border);
+    background: #060B0E;
+  }
+
+  .signal-card-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .signal-modal-actions {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+</style>

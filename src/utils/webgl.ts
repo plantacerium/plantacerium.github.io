@@ -59,7 +59,7 @@ export function detectWebGL(): WebGLCapabilities {
   };
 }
 
-export function getParticleCount(level: WebGLCapabilities): number {
+export function getParticleCount(level: WebGLCapabilities['performanceLevel']): number {
   switch (level) {
     case 'high': return 5000;
     case 'medium': return 2000;
@@ -68,7 +68,7 @@ export function getParticleCount(level: WebGLCapabilities): number {
   }
 }
 
-export function getGeometryComplexity(level: WebGLCapabilities): number {
+export function getGeometryComplexity(level: WebGLCapabilities['performanceLevel']): number {
   switch (level) {
     case 'high': return 1;
     case 'medium': return 0.5;

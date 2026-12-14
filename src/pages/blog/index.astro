@@ -5,119 +5,292 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
+
+const repoLogsCount = posts.filter((p) => p.data.channel === 'repo-logs').length;
+const agentDispatchCount = posts.filter((p) => p.data.channel === 'agent-dispatch').length;
+const bitacoraCount = posts.filter((p) => p.data.channel === 'bitacora').length;
+
+const channelLabels: Record<string, string> = {
+  'repo-logs': 'Bitácora de Repo',
+  'agent-dispatch': 'Frecuencia de Enjambres',
+  bitacora: 'Archivo Fundacional',
+};
+
+const epistemicLabels: Record<string, string> = {
+  observado: 'Observado',
+  arquitectura: 'Arquitectura',
+  simulacion: 'Simulación',
+  'hipotesis-enjambre': 'Hipótesis de Enjambre',
+};
 ---
 
-<Layout title="Bitácoras | El Archivo Neuronal">
-  <div class="scanline" aria-hidden="true"></div>
-
-  <main class="blog-archive max-width-expanded" id="main-content">
-
-    <header class="archive-header glass-panel gs-reveal" transition:name="hero-section" transition:animate="fade">
-      <div class="system-status">
-        <span class="status-dot active" aria-hidden="true"></span>
-        <span class="mono-tag">SISTEMA DE ARCHIVOS: ONLINE</span>
+<Layout title="Bitácoras & Frecuencia de Enjambres | Plantacerium">
+  <main class="blog-archive-main">
+    <header class="archive-hero cabin-panel">
+      <div class="archive-top-row">
+        <span class="hud-pill">ARCHIVO DE CONSCIENCIA · {posts.length} TRANSMISIONES</span>
+        <div class="archive-machine-links">
+          <a href="/llms.txt" class="hud-pill">/llms.txt</a>
+          <a href="/llms-full.txt" class="hud-pill">/llms-full.txt</a>
+          <a href="/rss.xml" class="hud-pill">/rss.xml</a>
+        </div>
       </div>
 
-      <h1 class="architect-title">Archivo de <span class="text-gradient">Consciencia</span></h1>
-      <p class="manifesto">
-        Registros de telemetría, arquitectura de sistemas y reflexiones de la intersección entre el código y la mente.
+      <h1 class="archive-title">
+        Bitácoras &amp; <span class="text-gradient">Frecuencia de Enjambres</span>
+      </h1>
+      <p class="archive-lead">
+        Dos frecuencias complementarias: diarios de ingeniería enlazados a repositorios de <code>@plantacerium</code> y ensayos conceptuales para humanos y civilizaciones de agentes IA.
       </p>
 
-      <div class="stats-row">
-        <span class="badge">Total de Registros: {posts.length}</span>
+      <div class="archive-filters">
+        <div class="filter-group" role="group" aria-label="Filtrar por canal">
+          <button type="button" class="filter-btn is-active" data-channel-filter="all">
+            Todas ({posts.length})
+          </button>
+          <button type="button" class="filter-btn" data-channel-filter="repo-logs">
+            Bitácoras de Repos ({repoLogsCount})
+          </button>
+          <button type="button" class="filter-btn" data-channel-filter="agent-dispatch">
+            Frecuencia de Enjambres ({agentDispatchCount})
+          </button>
+          <button type="button" class="filter-btn" data-channel-filter="bitacora">
+            Archivo Fundacional ({bitacoraCount})
+          </button>
+        </div>
+
+        <label class="sr-only" for="epistemic-filter">Filtrar por modo epistémico</label>
+        <select id="epistemic-filter" class="epistemic-select">
+          <option value="all">Cualquier evidencialidad</option>
+          <option value="observado">Observado</option>
+          <option value="arquitectura">Arquitectura</option>
+          <option value="simulacion">Simulación</option>
+          <option value="hipotesis-enjambre">Hipótesis de Enjambre</option>
+        </select>
       </div>
     </header>
 
-    <section class="posts-grid" transition:name="posts-section" transition:animate="slide">
-      {posts.length === 0 ? (
-        <div class="empty-state">
-          <p class="error-msg">⚠️ Base de datos vacía. No hay bitácoras válidas en src/content/blog.</p>
-        </div>
-      ) : (
-        posts.map((post, index) => (
-          <article class="repository-node glass-panel type-blog gs-node"
-                   data-title={post.data.title}
-                   data-desc={post.data.description}
-                   style={`--item-index: ${index}`}
-                   transition:name={`post-${post.id}`}>
-            <a href={`/blog/${post.id}`} class="node-link">
-              <div class="node-header">
-                <span class="node-icon" aria-hidden="true">☕</span>
-                <span class="mono-tag domain-tag">{post.data.author} | {new Intl.DateTimeFormat('es-ES').format(post.data.date)}</span>
-              </div>
-              <h2 class="node-title text-gradient">{post.data.title}</h2>
-              <p class="node-impact">{post.data.description}</p>
+    <section class="archive-grid" aria-label="Listado de artículos">
+      {posts.map((post) => (
+        <article
+          class="archive-card cabin-panel card-3d"
+          data-post-card
+          data-channel={post.data.channel}
+          data-epistemic={post.data.epistemicMode}
+        >
+          <a href={`/blog/${post.id}`} class="archive-card-link">
+            <div class="card-badges">
+              <span class="mono-tag">{channelLabels[post.data.channel] ?? post.data.channel}</span>
+              <span class={`epistemic-badge epistemic-${post.data.epistemicMode}`}>
+                {epistemicLabels[post.data.epistemicMode] ?? post.data.epistemicMode}
+              </span>
+            </div>
 
-              <div class="telemetry-mini">
-                <span class="mono-tag">⏱️ {post.data.readTime}m</span>
-                <span class="mono-tag">⭐ {post.data.rating}</span>
-              </div>
+            <h2 class="archive-card-title">{post.data.title}</h2>
+            <p class="archive-card-desc">{post.data.description}</p>
 
-              <div class="node-footer">
-                <span class="execute-cmd">> init_reading_protocol()</span>
-                <span class="line-decorator" aria-hidden="true"></span>
-              </div>
-            </a>
-          </article>
-        ))
-      )}
+            {post.data.repoSlug && (
+              <span class="repo-ref">Repo vinculado: {post.data.repoSlug}</span>
+            )}
+
+            <div class="archive-card-foot">
+              <span>{post.data.author}</span>
+              <span>{post.data.readTime ?? 4} min</span>
+              <span>{new Intl.DateTimeFormat('es-ES').format(post.data.date)}</span>
+            </div>
+          </a>
+        </article>
+      ))}
     </section>
   </main>
 </Layout>
 
 <script>
-  import { gsap } from "gsap";
+  let blogIndexAbort: AbortController | null = null;
 
-  document.addEventListener("astro:page-load", () => {
-    gsap.fromTo(".gs-reveal",
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }
-    );
-    
-    gsap.fromTo(".gs-node",
-      { scale: 0.95, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.4 }
-    );
+  function initBlogFilters() {
+    blogIndexAbort?.abort();
+    blogIndexAbort = new AbortController();
+    const { signal } = blogIndexAbort;
+
+    const channelBtns = document.querySelectorAll<HTMLButtonElement>('[data-channel-filter]');
+    const epistemicSelect = document.getElementById('epistemic-filter') as HTMLSelectElement | null;
+    const cards = document.querySelectorAll<HTMLElement>('[data-post-card]');
+
+    if (cards.length === 0) return;
+
+    let selectedChannel = 'all';
+
+    const apply = () => {
+      const ep = epistemicSelect?.value || 'all';
+      cards.forEach((card) => {
+        const matchChan = selectedChannel === 'all' || card.dataset.channel === selectedChannel;
+        const matchEp = ep === 'all' || card.dataset.epistemic === ep;
+        card.hidden = !(matchChan && matchEp);
+      });
+    };
+
+    channelBtns.forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          selectedChannel = btn.dataset.channelFilter || 'all';
+          channelBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          apply();
+        },
+        { signal }
+      );
+    });
+
+    epistemicSelect?.addEventListener('change', apply, { signal });
+  }
+
+  initBlogFilters();
+  document.addEventListener('astro:page-load', initBlogFilters);
+  document.addEventListener('astro:before-swap', () => {
+    blogIndexAbort?.abort();
+    blogIndexAbort = null;
   });
 </script>
 
 <style>
-  .max-width-expanded { max-width: 1400px; margin: 0 auto; padding: 2rem; display: flex; flex-direction: column; gap: 3rem; }
-  .archive-header { padding: 4rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; border-top: 1px solid var(--accent-secondary); }
-  .architect-title { font-size: 3.5rem; font-family: var(--font-display); margin: 1rem 0; }
-  .manifesto { max-width: 600px; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem; }
+  .blog-archive-main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
 
-  .posts-grid {
+  .archive-hero {
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .archive-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .archive-machine-links {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .archive-machine-links a {
+    text-decoration: none;
+    color: var(--xeno-biolum);
+  }
+
+  .archive-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .archive-lead {
+    max-width: 68ch;
+    color: var(--text-secondary);
+    margin-bottom: 1.4rem;
+  }
+
+  .archive-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hull-border);
+    background: rgba(6, 11, 14, 0.72);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    cursor: pointer;
+  }
+
+  .filter-btn.is-active,
+  .filter-btn:hover {
+    border-color: var(--xeno-biolum);
+    color: var(--xeno-biolum);
+    background: rgba(46, 229, 157, 0.1);
+  }
+
+  .epistemic-select {
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--hull-border);
+    background: rgba(6, 11, 14, 0.85);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .archive-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1.25rem;
   }
 
-  @media (max-width: 1100px) {
-    .posts-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .archive-card[hidden] {
+    display: none;
   }
 
-  @media (max-width: 768px) {
-    .posts-grid {
-      grid-template-columns: 1fr;
-    }
+  .archive-card-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.4rem;
+    height: 100%;
+    text-decoration: none;
   }
-  
-  .repository-node { display: flex; flex-direction: column; border: 1px solid var(--panel-border); transition: transform 0.3s; min-height: 250px; }
-  .repository-node:hover { transform: translateY(-5px); border-color: var(--accent-secondary); box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15); }
-  .node-link { padding: 2rem; display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
 
-  .node-header { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-  .node-title { font-size: 1.5rem; margin-bottom: 1rem; line-height: 1.3; font-family: var(--font-display); }
-  .node-impact { color: var(--text-secondary); flex-grow: 1; line-height: 1.6; margin-bottom: 1.5rem; }
+  .card-badges {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
 
-  .telemetry-mini { display: flex; gap: 1rem; margin-bottom: 1.5rem; opacity: 0.8; }
-  .node-footer { display: flex; align-items: center; gap: 1rem; opacity: 0.6; }
-  .execute-cmd { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-main); }
-  .line-decorator { flex-grow: 1; height: 1px; background: linear-gradient(90deg, var(--accent-main), transparent); }
+  .archive-card-title {
+    font-size: 1.22rem;
+    line-height: 1.3;
+    color: var(--panda-ceramic);
+  }
 
-  .empty-state { grid-column: 1 / -1; text-align: center; padding: 4rem; border: 1px dashed var(--accent-warm); }
-  .error-msg { color: var(--accent-warm); font-family: var(--font-mono); }
+  .archive-card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .repo-ref {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--cozy-amber);
+  }
+
+  .archive-card-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(244, 244, 240, 0.06);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--text-muted);
+  }
 </style>

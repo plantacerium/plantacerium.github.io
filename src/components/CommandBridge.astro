@@ -1,0 +1,571 @@
+---
+// Ctrl+K / Cmd+K Command Bridge Palette
+---
+
+<dialog
+  id="command-bridge-dialog"
+  class="command-bridge-dialog cabin-panel"
+  transition:persist="command-bridge"
+  aria-labelledby="command-bridge-label"
+>
+  <div class="cmd-search-bar">
+    <span class="mono-tag" aria-hidden="true">⌘K</span>
+    <label id="command-bridge-label" for="command-bridge-input" class="sr-only">
+      Puente de mando: buscar repositorios, bitácoras o ejecutar comandos de cabina
+    </label>
+    <input
+      id="command-bridge-input"
+      type="text"
+      role="searchbox"
+      class="cmd-input"
+      placeholder="Salta a un repo, bitácora, escala (Micro/Meso/Macro) o comando..."
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button type="button" id="command-bridge-close" class="cmd-esc-btn" aria-label="Cerrar puente de mando">
+      ESC
+    </button>
+  </div>
+
+  <div id="command-bridge-list" class="cmd-list" role="listbox" aria-label="Resultados del puente de mando"></div>
+
+  <div class="cmd-footer">
+    <span>↑↓ navegar</span>
+    <span>↵ ejecutar</span>
+    <span>ESC cerrar</span>
+  </div>
+</dialog>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+  import {
+    emitCabinEvent,
+    getInitialEco,
+    getInitialFlora,
+    onCabinEvent,
+    setCabinEco,
+    setCabinFlora,
+    setCabinScale,
+    type CabinSignalDetail,
+  } from '../lib/cabin-bus';
+  import { getNeuroAudio } from '../lib/neuro-audio';
+  import { getCozyRobotEngine } from '../lib/robot-engine';
+  import { getInitialLang, setSiteLang } from '../data/i18n';
+
+  interface BridgeItem {
+    id: string;
+    group: 'Cabina' | 'Páginas' | 'Repositorios' | 'Bitácoras';
+    title: string;
+    subtitle: string;
+    keywords: string;
+    run: () => void;
+  }
+
+  let cachedApiItems: BridgeItem[] | null = null;
+
+  async function loadApiItems(): Promise<BridgeItem[]> {
+    if (cachedApiItems) return cachedApiItems;
+    const items: BridgeItem[] = [];
+
+    try {
+      const [projRes, postRes] = await Promise.all([
+        fetch('/api/projects.json'),
+        fetch('/api/posts.json'),
+      ]);
+
+      if (projRes.ok) {
+        const projJson = (await projRes.json()) as {
+          projects?: Array<{
+            title: string;
+            slug: string;
+            domain: string;
+            constellationName: string;
+            url: string;
+            internalPath?: string | null;
+            language: string;
+          }>;
+        };
+        for (const p of projJson.projects ?? []) {
+          items.push({
+            id: `repo-${p.slug}`,
+            group: 'Repositorios',
+            title: p.title,
+            subtitle: `${p.constellationName} · ${p.language}`,
+            keywords: `${p.slug} ${p.domain} ${p.language} ${p.constellationName}`.toLowerCase(),
+            run: () => {
+              if (p.internalPath) {
+                void navigate(p.internalPath);
+              } else {
+                window.open(p.url, '_blank', 'noopener,noreferrer');
+              }
+            },
+          });
+        }
+      }
+
+      if (postRes.ok) {
+        const postJson = (await postRes.json()) as {
+          posts?: Array<{
+            slug: string;
+            title: string;
+            channel: string;
+            epistemicMode: string;
+            url: string;
+          }>;
+        };
+        for (const post of postJson.posts ?? []) {
+          items.push({
+            id: `post-${post.slug}`,
+            group: 'Bitácoras',
+            title: post.title,
+            subtitle: `${post.channel} · ${post.epistemicMode}`,
+            keywords: `${post.slug} ${post.channel} ${post.epistemicMode}`.toLowerCase(),
+            run: () => {
+              void navigate(post.url);
+            },
+          });
+        }
+      }
+    } catch {
+      // Fallback gracefully if offline
+    }
+
+    cachedApiItems = items;
+    return items;
+  }
+
+  function getStaticItems(): BridgeItem[] {
+    return [
+      {
+        id: 'act-micro',
+        group: 'Cabina',
+        title: 'Escala 3D: Micro-Cuántico',
+        subtitle: 'Transforma partículas y shader a ondas cuánticas',
+        keywords: 'micro cuantico escala 3d shader',
+        run: () => setCabinScale('micro'),
+      },
+      {
+        id: 'act-meso',
+        group: 'Cabina',
+        title: 'Escala 3D: Meso-XenoJungle',
+        subtitle: 'Restaura esporas bioluminiscentes y dosel alienígena',
+        keywords: 'meso xenojungle esporas escala 3d',
+        run: () => setCabinScale('meso'),
+      },
+      {
+        id: 'act-macro',
+        group: 'Cabina',
+        title: 'Escala 3D: Macro-Orbital',
+        subtitle: 'Cambia perspectiva a anillos orbitales y nebulosa',
+        keywords: 'macro orbital espacio escala 3d',
+        run: () => setCabinScale('macro'),
+      },
+      {
+        id: 'act-mandala',
+        group: 'Cabina',
+        title: 'Alternar Vista Constelación Mandala',
+        subtitle: 'Cambia entre Rejilla 3D y mapa radial de repositorios',
+        keywords: 'mandala constelacion radial vista repos',
+        run: () => {
+          emitCabinEvent<CabinSignalDetail>('cabin:signal', { type: 'toggle-mandala' });
+          const el = document.getElementById('constelacion');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        },
+      },
+      {
+        id: 'act-eco',
+        group: 'Cabina',
+        title: 'Alternar Modo Eco / 3D Completo',
+        subtitle: 'Pausa o reanuda el motor WebGL y animaciones',
+        keywords: 'eco 3d rendimiento bateria motion',
+        run: () => setCabinEco(!getInitialEco()),
+      },
+      {
+        id: 'act-flora',
+        group: 'Cabina',
+        title: 'Alternar XenoFlora Lateral (Plantas Bioluminiscentes)',
+        subtitle: 'Muestra u oculta las xenohojas y fotosíntesis en los márgenes',
+        keywords: 'xenoflora plantas hojas bioluminiscente fotosintesis viento',
+        run: () => setCabinFlora(!getInitialFlora()),
+      },
+      {
+        id: 'act-lang',
+        group: 'Cabina',
+        title: 'Cambiar Idioma / Switch Language (ES ↔ EN)',
+        subtitle: 'Alterna entre español e inglés en la página principal',
+        keywords: 'idioma language english espanol es en translate',
+        run: () => setSiteLang(getInitialLang() === 'es' ? 'en' : 'es'),
+      },
+      {
+        id: 'act-audio',
+        group: 'Cabina',
+        title: 'Alternar Paisaje Neuroacústico (Web Audio)',
+        subtitle: 'Sintetizador polifónico + brisa XenoJungle en tiempo real',
+        keywords: 'audio sonido neuroacustico musica dron',
+        run: () => {
+          const active = getNeuroAudio().toggle();
+          const btn = document.getElementById('hud-audio-btn');
+          if (btn) btn.setAttribute('aria-pressed', String(active));
+          emitCabinEvent('cabin:audio', { active });
+        },
+      },
+      {
+        id: 'act-audio-texture',
+        group: 'Cabina',
+        title: 'Cambiar Textura Neuroacústica (Canopy / Quantum / Deep Space)',
+        subtitle: 'Activa y rota entre los tres perfiles sonoros espaciales',
+        keywords: 'audio textura canopy quantum deep space sinte',
+        run: () => {
+          const label = getNeuroAudio().cycleTexture();
+          emitCabinEvent('cabin:audio', { active: true, texture: label });
+        },
+      },
+      {
+        id: 'act-nonlinear',
+        group: 'Cabina',
+        title: 'Robot Cozy: Señal No Lineal',
+        subtitle: 'Invoca un micro-koan técnico-botánico',
+        keywords: 'robot cozy koan senal no lineal',
+        run: () => void getCozyRobotEngine().speakNonlinear(),
+      },
+      {
+        id: 'act-panda',
+        group: 'Cabina',
+        title: 'Interacción Panda ↔ Robot',
+        subtitle: 'El Robot observa al Panda Mágico de la cabina',
+        keywords: 'panda robot interaccion ritual',
+        run: () => void getCozyRobotEngine().observePanda(),
+      },
+      {
+        id: 'page-home',
+        group: 'Páginas',
+        title: 'Puente Principal (Inicio)',
+        subtitle: '/',
+        keywords: 'inicio home puente panda',
+        run: () => void navigate('/'),
+      },
+      {
+        id: 'page-blog',
+        group: 'Páginas',
+        title: 'Archivo de Bitácoras & Enjambres',
+        subtitle: '/blog',
+        keywords: 'blog bitacora ensayos enjambres',
+        run: () => void navigate('/blog'),
+      },
+      {
+        id: 'page-crew',
+        group: 'Páginas',
+        title: 'Tripulación Humano & Máquina',
+        subtitle: '/tripulacion',
+        keywords: 'tripulacion crew stack',
+        run: () => void navigate('/tripulacion'),
+      },
+      {
+        id: 'page-oculavera',
+        group: 'Páginas',
+        title: 'OculaVera — Cinematografía Computacional',
+        subtitle: '/oculavera',
+        keywords: 'oculavera camara android',
+        run: () => void navigate('/oculavera'),
+      },
+      {
+        id: 'page-games',
+        group: 'Páginas',
+        title: 'Hangar Games (Sylva · Swarms · Octochron)',
+        subtitle: '/games',
+        keywords: 'games sylva tectonica swarms strategists octochron juegos',
+        run: () => void navigate('/games'),
+      },
+      {
+        id: 'page-comics',
+        group: 'Páginas',
+        title: 'Cómics & Viñetas XenoJungle (25 piezas)',
+        subtitle: '/comics',
+        keywords: 'comics historietas vinetas horizontal cuadrado animado',
+        run: () => void navigate('/comics'),
+      },
+      {
+        id: 'page-octochron',
+        group: 'Páginas',
+        title: 'Octochron — Experiencia 3D Completa',
+        subtitle: '/octochron',
+        keywords: 'octochron juego 3d arcade',
+        run: () => void navigate('/octochron'),
+      },
+      {
+        id: 'page-llms',
+        group: 'Páginas',
+        title: 'Agent-First Index (/llms.txt)',
+        subtitle: 'Índice plano para enjambres y LLMs',
+        keywords: 'llms txt agente manifest',
+        run: () => window.open('/llms.txt', '_blank', 'noopener'),
+      },
+      {
+        id: 'page-manifest',
+        group: 'Páginas',
+        title: 'Agent Manifest (/agent-manifest.json)',
+        subtitle: 'Grafo semántico JSON del sitio',
+        keywords: 'agent manifest json api',
+        run: () => window.open('/agent-manifest.json', '_blank', 'noopener'),
+      },
+    ];
+  }
+
+  function mountCommandBridge() {
+    const dialog = document.getElementById('command-bridge-dialog') as HTMLDialogElement | null;
+    const input = document.getElementById('command-bridge-input') as HTMLInputElement | null;
+    const list = document.getElementById('command-bridge-list');
+    const closeBtn = document.getElementById('command-bridge-close');
+
+    if (!dialog || !input || !list || dialog.dataset.bound === '1') return;
+    dialog.dataset.bound = '1';
+
+    let visibleItems: BridgeItem[] = [];
+    let activeIdx = 0;
+
+    const renderList = (items: BridgeItem[]) => {
+      visibleItems = items.slice(0, 18);
+      activeIdx = 0;
+      if (visibleItems.length === 0) {
+        list.innerHTML = '<div class="cmd-empty">Sin coincidencias en la telemetría.</div>';
+        return;
+      }
+
+      list.innerHTML = visibleItems
+        .map(
+          (item, i) => `
+          <button
+            type="button"
+            class="cmd-row ${i === 0 ? 'is-active' : ''}"
+            role="option"
+            aria-selected="${i === 0 ? 'true' : 'false'}"
+            data-cmd-index="${i}"
+          >
+            <span class="cmd-group">${item.group}</span>
+            <span class="cmd-main">
+              <strong class="cmd-title">${item.title}</strong>
+              <span class="cmd-sub">${item.subtitle}</span>
+            </span>
+          </button>
+        `
+        )
+        .join('');
+
+      list.querySelectorAll<HTMLButtonElement>('[data-cmd-index]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.cmdIndex || '0');
+          const picked = visibleItems[idx];
+          if (picked) {
+            dialog.close();
+            picked.run();
+          }
+        });
+      });
+    };
+
+    const updateFilter = async () => {
+      const q = input.value.trim().toLowerCase();
+      const all = [...getStaticItems(), ...(await loadApiItems())];
+      if (!q) {
+        renderList(all.slice(0, 14));
+        return;
+      }
+      const filtered = all.filter(
+        (it) =>
+          it.title.toLowerCase().includes(q) ||
+          it.subtitle.toLowerCase().includes(q) ||
+          it.keywords.includes(q)
+      );
+      renderList(filtered);
+    };
+
+    const openBridge = async () => {
+      if (dialog.open) return;
+      input.value = '';
+      dialog.showModal();
+      input.focus();
+      await updateFilter();
+    };
+
+    window.addEventListener('keydown', (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        if (dialog.open) dialog.close();
+        else void openBridge();
+      }
+    });
+
+    onCabinEvent<CabinSignalDetail>('cabin:signal', (detail) => {
+      if (detail?.type === 'open-command-bridge') {
+        void openBridge();
+      }
+    });
+
+    input.addEventListener('input', () => void updateFilter());
+
+    input.addEventListener('keydown', (ev) => {
+      if (visibleItems.length === 0) return;
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        activeIdx = (activeIdx + 1) % visibleItems.length;
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        activeIdx = (activeIdx - 1 + visibleItems.length) % visibleItems.length;
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        const picked = visibleItems[activeIdx];
+        if (picked) {
+          dialog.close();
+          picked.run();
+        }
+        return;
+      } else {
+        return;
+      }
+
+      list.querySelectorAll<HTMLButtonElement>('[data-cmd-index]').forEach((row, idx) => {
+        const isSel = idx === activeIdx;
+        row.classList.toggle('is-active', isSel);
+        row.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        if (isSel) row.scrollIntoView({ block: 'nearest' });
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (ev) => {
+      if (ev.target === dialog) dialog.close();
+    });
+  }
+
+  mountCommandBridge();
+  document.addEventListener('astro:page-load', mountCommandBridge);
+</script>
+
+<style>
+  .command-bridge-dialog {
+    margin: 8vh auto auto;
+    width: min(680px, calc(100vw - 1.5rem));
+    padding: 0;
+    background: rgba(6, 11, 14, 0.96);
+    border: 1px solid rgba(46, 229, 157, 0.36);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    color: var(--text-primary);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  }
+
+  .command-bridge-dialog::backdrop {
+    background: rgba(3, 6, 8, 0.76);
+    backdrop-filter: blur(6px);
+  }
+
+  .cmd-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--hull-border);
+  }
+
+  .cmd-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    outline: none;
+  }
+
+  .cmd-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .cmd-esc-btn {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--hull-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    cursor: pointer;
+  }
+
+  .cmd-list {
+    max-height: 56vh;
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  :global(.cmd-row) {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  :global(.cmd-row:hover),
+  :global(.cmd-row.is-active) {
+    background: rgba(46, 229, 157, 0.10);
+    border-color: rgba(46, 229, 157, 0.35);
+  }
+
+  :global(.cmd-group) {
+    flex-shrink: 0;
+    min-width: 84px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    color: var(--sacred-gold);
+  }
+
+  :global(.cmd-main) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  :global(.cmd-title) {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--panda-ceramic);
+  }
+
+  :global(.cmd-sub) {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.cmd-empty) {
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .cmd-footer {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.55rem 1rem;
+    border-top: 1px solid var(--hull-border);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+</style>

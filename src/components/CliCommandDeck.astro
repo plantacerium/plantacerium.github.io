@@ -1,0 +1,1015 @@
+---
+import type { ConstellationDef } from '../data/constellations';
+import type { UnifiedProject } from '../lib/projects';
+import BespokeRepoCard from './BespokeRepoCard.astro';
+
+interface Props {
+  projects: UnifiedProject[];
+  constellations: ConstellationDef[];
+}
+
+const { projects, constellations } = Astro.props;
+
+const initialSlug =
+  projects.find((p) => p.slug === 'Mandala-Weaver-VCS')?.slug ?? projects[0]?.slug ?? '';
+
+const groupedByConstellation = constellations.map((c) => ({
+  constellation: c,
+  items: projects.filter((p) => p.constellation === c.id),
+}));
+
+const mandalaNodes: Array<{
+  project: UnifiedProject;
+  cx: number;
+  cy: number;
+  r: number;
+}> = [];
+
+groupedByConstellation.forEach(({ constellation, items }) => {
+  const ringRadius = 72 + constellation.ringIndex * 46;
+  const baseOffset = constellation.ringIndex * 0.42;
+  items.forEach((project, idx) => {
+    const angle = baseOffset + (idx / Math.max(1, items.length)) * Math.PI * 2;
+    mandalaNodes.push({
+      project,
+      cx: +(400 + Math.cos(angle) * ringRadius).toFixed(2),
+      cy: +(400 + Math.sin(angle) * ringRadius).toFixed(2),
+      r: project.featured ? 7.5 : 5.2,
+    });
+  });
+});
+
+const l2Commands = [
+  { cmd: 'inspect', hint: 'telemetría profunda', i18n: 'cli.l2_hint_inspect' },
+  { cmd: 'asi-talk', hint: 'invocar Agente ASI', i18n: 'cli.l2_hint_asi_talk' },
+  { cmd: 'tea-bits', hint: 'brindis Panda ↔ ASI', i18n: 'cli.l2_hint_tea_bits' },
+  { cmd: 'theme-sync', hint: 'sincronizar atmósfera', i18n: 'cli.l2_hint_theme_sync' },
+  { cmd: 'card-png', hint: 'exportar PNG', i18n: 'cli.l2_hint_card_png' },
+  { cmd: 'copy-md', hint: 'copiar Markdown', i18n: 'cli.l2_hint_copy_md' },
+  { cmd: 'pin', hint: 'fijar / comparar', i18n: 'cli.l2_hint_pin' },
+  { cmd: 'open', hint: 'abrir nodo', i18n: 'cli.l2_hint_open' },
+  { cmd: 'panda-tea', hint: 'Panda bebe té', i18n: 'cli.l2_hint_panda_tea' },
+  { cmd: 'asi-dance', hint: 'ASI celebra', i18n: 'cli.l2_hint_asi_dance' },
+];
+---
+
+<section id="constelacion" class="cli-deck-section" aria-labelledby="cli-deck-heading">
+  <div class="cli-deck-head">
+    <div>
+      <span class="mono-tag" data-i18n="cli.tag" data-i18n-count={String(projects.length)}>// SEARCH &amp; CLI INTERACTIVE DECK · {projects.length} REPOSITORIOS</span>
+      <h2 id="cli-deck-heading" class="cli-deck-title">
+        <span data-i18n="cli.title_a">Comandos de Cabina &amp;</span> <span class="text-gradient" data-i18n="cli.title_b">Cards Únicas</span>
+      </h2>
+    </div>
+  </div>
+
+  <!-- SEARCH & CLI PROMPT BAR -->
+  <div id="cli-command-bar" class="cli-bar cabin-panel">
+    <div class="cli-prompt-row">
+      <span class="cli-user" aria-hidden="true">plantacerium@infinity:~$</span>
+      <label for="cli-main-input" class="sr-only">
+        Escribe el nombre de un repositorio (comando nivel 1) o una acción (comando nivel 2)
+      </label>
+      <input
+        id="cli-main-input"
+        type="text"
+        class="cli-main-input"
+        placeholder="Escribe un repo (ej. OculaVera, Swarms-Strategists, Mandala-Weaver-VCS) o comando L2 (inspect, tea-bits, asi-think)..."
+        data-i18n-placeholder="cli.placeholder"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" id="cli-exec-btn" class="btn-primary cli-exec-btn" data-i18n="cli.exec">Ejecutar ↵</button>
+    </div>
+
+    <div id="cli-output-line" class="cli-output-line" aria-live="polite" data-i18n="cli.ready" data-i18n-count={String(projects.length)}>
+      &gt; ready · todos los {projects.length} repositorios visibles abajo · pulsa cualquiera o escribe su nombre + Enter
+    </div>
+
+    <!-- Constellation Filter Row -->
+    <div class="cli-constellations" role="group" aria-label="Filtrar comandos de primer nivel">
+      <button type="button" class="cli-filter-chip is-active" data-cli-constellation="all" data-i18n="cli.all_repos" data-i18n-count={String(projects.length)}>
+        Todas ({projects.length})
+      </button>
+      {constellations.map((c) => (
+        <button
+          type="button"
+          class="cli-filter-chip"
+          data-cli-constellation={c.id}
+          style={`--c-accent:${c.color}`}
+        >
+          <span class="c-dot" style={`background:${c.color}`} aria-hidden="true"></span>
+          {c.shortName}
+        </button>
+      ))}
+    </div>
+
+    <!-- LEVEL 1 COMMANDS: ALL 55 REPOSITORIES VISIBLE WITHOUT SCROLLING -->
+    <div class="cli-l1-wrap">
+      <span class="cli-tier-label" data-i18n="cli.l1_label" data-i18n-count={String(projects.length)}>
+        L1 · TODOS LOS REPOSITORIOS ({projects.length}) — pulsa o escribe su nombre para desplegar su card única
+      </span>
+      <div id="cli-l1-tokens" class="cli-l1-tokens" role="list" aria-label="Comandos de primer nivel">
+        {projects.map((p) => (
+          <button
+            type="button"
+            role="listitem"
+            class={`l1-token ${p.slug === initialSlug ? 'is-active' : ''}`}
+            data-l1-token
+            data-slug={p.slug}
+            data-constellation={p.constellation}
+            data-search={`${p.slug} ${p.title} ${p.language} ${p.domain}`.toLowerCase()}
+            style={`--t-color: ${p.theme.accentPrimary}`}
+          >
+            <span class="t-sigil" aria-hidden="true">{p.theme.sigil}</span>
+            <span>./{p.slug}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- LEVEL 2 COMMANDS: CONTEXTUAL ACTIONS -->
+    <div id="cli-l2-bar" class="cli-l2-bar">
+      <span class="cli-tier-label">
+        <span data-i18n="cli.l2_prefix">L2 · ACCIONES SOBRE</span> <strong id="cli-active-repo-name">{initialSlug}</strong>
+      </span>
+      <div class="cli-l2-tokens">
+        {l2Commands.map((item) => (
+          <button
+            type="button"
+            class="l2-cmd-pill"
+            data-l2-global={item.cmd}
+            title={item.hint}
+          >
+            <span class="l2-cmd-name">{item.cmd}</span>
+            <span class="l2-cmd-hint" data-i18n={item.i18n}>{item.hint}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE DEPLOYED BESPOKE CARD STAGE -->
+  <div id="active-card-stage" class="active-card-stage" data-active-slug={initialSlug}>
+    {projects.map((p) => (
+      <BespokeRepoCard project={p} active={p.slug === initialSlug} />
+    ))}
+  </div>
+
+  <!-- PINNED COMPARISON TRAY -->
+  <div id="pinned-tray-wrap" class="pinned-tray-wrap" hidden>
+    <div class="pinned-tray-head">
+      <span class="mono-tag" data-i18n="cli.pinned_tag">// CARDS FIJADAS PARA COMPARACIÓN VISUAL</span>
+      <button type="button" id="clear-pinned-btn" class="btn-ghost" data-i18n="cli.clear_pinned">Limpiar fijadas</button>
+    </div>
+    <div id="pinned-cards-tray" class="pinned-cards-tray"></div>
+  </div>
+
+  <!-- NEXT SECTION: MANDALA RADIAL MAP (OPEN BY DEFAULT, BUTTON HERE) -->
+  <section id="mapa-mandala" class="cli-mandala-drawer cabin-panel" aria-labelledby="mandala-map-title">
+    <div class="mandala-drawer-head">
+      <div>
+        <span class="mono-tag" data-i18n="mandala.tag" data-i18n-count={String(projects.length)}>// CONSTELACIÓN RADIAL MANDALA · {projects.length} NODOS EN 6 ANILLOS</span>
+        <h3 id="mandala-map-title" class="mandala-map-title" data-i18n="mandala.title">
+          Mapa Orbital de Repositorios — Clic en cualquier nodo para desplegar su card arriba
+        </h3>
+      </div>
+
+      <button type="button" id="cli-mandala-toggle" class="btn-ghost" aria-expanded="true" aria-controls="mandala-svg-wrap" data-i18n="mandala.toggle_hide">
+        Ocultar Mapa Mandala
+      </button>
+    </div>
+
+    <div class="mandala-legend" aria-label="Leyenda de anillos">
+      {constellations.map((c) => (
+        <span class="legend-item">
+          <span class="c-dot" style={`background:${c.color}`} aria-hidden="true"></span>
+          <span>Anillo {c.ringIndex}: {c.shortName}</span>
+        </span>
+      ))}
+    </div>
+
+    <div id="mandala-svg-wrap" class="mandala-svg-wrap">
+      <svg
+        class="mandala-svg"
+        viewBox="0 0 800 800"
+        role="img"
+        aria-label="Mapa radial Mandala de Plantacerium"
+      >
+        {constellations.map((c) => {
+          const rr = 72 + c.ringIndex * 46;
+          return (
+            <g>
+              <circle
+                cx="400"
+                cy="400"
+                r={rr}
+                fill="none"
+                stroke={c.color}
+                stroke-opacity="0.28"
+                stroke-width="1"
+                stroke-dasharray="4 6"
+              />
+              <text
+                x="400"
+                y={400 - rr - 6}
+                text-anchor="middle"
+                fill={c.color}
+                fill-opacity="0.78"
+                font-size="10"
+                font-family="JetBrains Mono, monospace"
+              >
+                {c.shortName.toUpperCase()}
+              </text>
+            </g>
+          );
+        })}
+
+        {mandalaNodes.map((n) => (
+          <line
+            x1="400"
+            y1="400"
+            x2={n.cx}
+            y2={n.cy}
+            stroke={n.project.constellationColor}
+            stroke-opacity="0.09"
+            stroke-width="1"
+          />
+        ))}
+
+        <circle cx="400" cy="400" r="34" fill="#0B1519" stroke="#D8B36A" stroke-width="1.6" />
+        <text x="400" y="397" text-anchor="middle" fill="#F4F4F0" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
+          CORE
+        </text>
+        <text x="400" y="411" text-anchor="middle" fill="#2EE59D" font-size="8" font-family="JetBrains Mono, monospace">
+          {projects.length} repos
+        </text>
+
+        {mandalaNodes.map((n) => (
+          <g
+            class={`mandala-node ${n.project.slug === initialSlug ? 'is-selected' : ''}`}
+            data-mandala-deploy={n.project.slug}
+            tabindex="0"
+            role="button"
+            aria-label={`Desplegar ${n.project.title}`}
+          >
+            <circle cx={n.cx} cy={n.cy} r={n.r + 5} fill="transparent" />
+            <circle
+              cx={n.cx}
+              cy={n.cy}
+              r={n.r}
+              fill={n.project.constellationColor}
+              stroke="#060B0E"
+              stroke-width="1.4"
+            />
+          </g>
+        ))}
+      </svg>
+    </div>
+  </section>
+</section>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+  import { emitCabinEvent, onCabinEvent, type CabinSignalDetail } from '../lib/cabin-bus';
+
+  let cliAbort: AbortController | null = null;
+
+  function initCliCommandDeck() {
+    cliAbort?.abort();
+    cliAbort = new AbortController();
+    const { signal } = cliAbort;
+
+    const section = document.getElementById('constelacion');
+    const input = document.getElementById('cli-main-input') as HTMLInputElement | null;
+    const execBtn = document.getElementById('cli-exec-btn');
+    const outputEl = document.getElementById('cli-output-line');
+    const activeRepoLabel = document.getElementById('cli-active-repo-name');
+    const stage = document.getElementById('active-card-stage');
+    const mandalaToggle = document.getElementById('cli-mandala-toggle');
+    const mandalaSvgWrap = document.getElementById('mandala-svg-wrap');
+    const pinnedWrap = document.getElementById('pinned-tray-wrap');
+    const pinnedTray = document.getElementById('pinned-cards-tray');
+    const clearPinnedBtn = document.getElementById('clear-pinned-btn');
+
+    if (!section || !input || !stage) return;
+
+    const l1Tokens = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-l1-token]'));
+    const constFilters = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-cli-constellation]'));
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-bespoke-card]'));
+    const mandalaNodes = Array.from(section.querySelectorAll<SVGGElement>('[data-mandala-deploy]'));
+
+    const cardBySlug = new Map<string, HTMLElement>();
+    cards.forEach((c) => {
+      if (c.dataset.slug) cardBySlug.set(c.dataset.slug, c);
+    });
+
+    let activeSlug = stage.dataset.activeSlug || cards[0]?.dataset.slug || '';
+    let selectedConstellation = 'all';
+    const pinnedSlugs = new Set<string>();
+    const history: string[] = [];
+    let historyCursor = -1;
+
+    const CHARACTER_COMMANDS = new Set([
+      'panda-tea',
+      'panda-scroll',
+      'panda-spores',
+      'panda-zen',
+      'panda-stargaze',
+      'asi-bits',
+      'asi-pour',
+      'asi-think',
+      'asi-dance',
+      'asi-nap',
+    ]);
+
+    const L2_SET = new Set([
+      'inspect',
+      'asi-talk',
+      'tea-bits',
+      'theme-sync',
+      'card-png',
+      'copy-md',
+      'pin',
+      'open',
+      'blog',
+      'mandala',
+      'clear',
+      ...CHARACTER_COMMANDS,
+    ]);
+
+    const setOutput = (msg: string) => {
+      if (outputEl) outputEl.textContent = `> ${msg}`;
+    };
+
+    const syncCardVisibility = () => {
+      cards.forEach((card) => {
+        const slug = card.dataset.slug || '';
+        const isActive = slug === activeSlug;
+        const isPinned = pinnedSlugs.has(slug);
+        if (isActive && card.parentElement !== stage) {
+          stage.appendChild(card);
+        } else if (!isActive && isPinned && pinnedTray && card.parentElement !== pinnedTray) {
+          pinnedTray.appendChild(card);
+        } else if (!isActive && !isPinned && card.parentElement !== stage) {
+          stage.appendChild(card);
+        }
+        card.hidden = !(isActive || isPinned);
+      });
+
+      if (pinnedWrap) pinnedWrap.hidden = pinnedSlugs.size === 0;
+    };
+
+    const deployRepo = (slug: string, announce = true) => {
+      const card = cardBySlug.get(slug);
+      if (!card) return;
+      activeSlug = slug;
+      stage.dataset.activeSlug = slug;
+      if (activeRepoLabel) activeRepoLabel.textContent = slug;
+
+      l1Tokens.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.slug === slug));
+      mandalaNodes.forEach((n) => n.classList.toggle('is-selected', n.dataset.mandalaDeploy === slug));
+
+      syncCardVisibility();
+
+      if (announce) {
+        const arch = card.dataset.archetype || 'custom';
+        const shape = card.dataset.shape || 'card';
+        setOutput(`deployed ./${slug} [archetype: ${arch} · shape: ${shape}] · L2 commands ready`);
+        emitCabinEvent<CabinSignalDetail>('cabin:signal', {
+          type: 'cli-repo-deployed',
+          repoKey: slug.toLowerCase(),
+        });
+      }
+    };
+
+    const toggleMandala = () => {
+      if (!mandalaSvgWrap) return;
+      const nextHidden = !mandalaSvgWrap.hidden;
+      mandalaSvgWrap.hidden = nextHidden;
+      if (mandalaToggle) {
+        mandalaToggle.setAttribute('aria-expanded', String(!nextHidden));
+        mandalaToggle.dataset.i18n = nextHidden ? 'mandala.toggle_show' : 'mandala.toggle_hide';
+        const isEn = document.documentElement.dataset.lang === 'en';
+        mandalaToggle.textContent = nextHidden
+          ? isEn ? 'Show Mandala Map' : 'Mostrar Mapa Mandala'
+          : isEn ? 'Hide Mandala Map' : 'Ocultar Mapa Mandala';
+      }
+      setOutput(nextHidden ? 'mapa mandala plegado' : 'mapa mandala desplegado');
+    };
+
+    const runL2Action = async (rawCmd: string, targetSlug = activeSlug) => {
+      const cmd = rawCmd.toLowerCase();
+
+      if (cmd === 'mandala') {
+        toggleMandala();
+        return;
+      }
+
+      if (CHARACTER_COMMANDS.has(cmd)) {
+        emitCabinEvent<CabinSignalDetail>('cabin:signal', {
+          type: cmd as CabinSignalDetail['type'],
+          repoKey: targetSlug.toLowerCase(),
+        });
+        setOutput(`dispatched character action: ${cmd}`);
+        return;
+      }
+
+      const card = cardBySlug.get(targetSlug);
+      if (!card) {
+        setOutput(`no active repository for L2 command "${cmd}"`);
+        return;
+      }
+
+      if (cmd === 'inspect') {
+        const drawer = card.querySelector<HTMLElement>('[data-inspect-drawer]');
+        if (drawer) {
+          drawer.hidden = !drawer.hidden;
+          setOutput(`${drawer.hidden ? 'collapsed' : 'expanded'} inspect telemetry for ./${targetSlug}`);
+        }
+        return;
+      }
+
+      if (cmd === 'asi-talk') {
+        emitCabinEvent<CabinSignalDetail>('cabin:signal', {
+          type: 'asi-talk-repo',
+          repoKey: targetSlug.toLowerCase(),
+        });
+        setOutput(`Agente ASI inspecting ./${targetSlug}`);
+        return;
+      }
+
+      if (cmd === 'tea-bits') {
+        emitCabinEvent<CabinSignalDetail>('cabin:signal', {
+          type: 'tea-bits-duet',
+          repoKey: targetSlug.toLowerCase(),
+        });
+        setOutput(`Panda (té) ↔ Agente ASI (bits) dialogando sobre ./${targetSlug}`);
+        return;
+      }
+
+      if (cmd === 'theme-sync') {
+        const a1 = card.dataset.a1 || '#2EE59D';
+        const a2 = card.dataset.a2 || '#F5B056';
+        document.documentElement.style.setProperty('--xeno-biolum', a1);
+        document.documentElement.style.setProperty('--cozy-amber', a2);
+        setOutput(`cabin atmosphere synced to ./${targetSlug} (${a1} / ${a2})`);
+        return;
+      }
+
+      if (cmd === 'card-png') {
+        let md: { title?: string; description?: string } = {};
+        try {
+          md = JSON.parse(card.dataset.mdPayload || '{}');
+        } catch {}
+        emitCabinEvent<CabinSignalDetail>('cabin:signal', {
+          type: 'open-card-exporter',
+          text: md.description || card.dataset.title || targetSlug,
+          source: `Repo · ${md.title || targetSlug}`,
+          epistemicMode: card.dataset.archetype,
+        });
+        setOutput(`opened 1200×630 PNG card exporter for ./${targetSlug}`);
+        return;
+      }
+
+      if (cmd === 'copy-md') {
+        try {
+          const payload = JSON.parse(card.dataset.mdPayload || '{}');
+          const mdText = [
+            `# ${payload.title}`,
+            `- Slug: ${payload.slug}`,
+            `- Constellation: ${payload.constellation}`,
+            `- Stack: ${payload.language} (★ ${payload.stars})`,
+            `- Domain: ${payload.domain}`,
+            `- URL: ${payload.url}`,
+            '',
+            payload.description,
+          ].join('\n');
+          await navigator.clipboard.writeText(mdText);
+          emitCabinEvent<CabinSignalDetail>('cabin:signal', { type: 'copied-agent-md' });
+          setOutput(`copied Agent-First Markdown for ./${targetSlug}`);
+        } catch {
+          setOutput(`clipboard unavailable for ./${targetSlug}`);
+        }
+        return;
+      }
+
+      if (cmd === 'pin') {
+        if (pinnedSlugs.has(targetSlug)) {
+          pinnedSlugs.delete(targetSlug);
+          setOutput(`unpinned ./${targetSlug}`);
+        } else {
+          pinnedSlugs.add(targetSlug);
+          setOutput(`pinned ./${targetSlug} to comparison tray — deploy another repo to compare`);
+        }
+        syncCardVisibility();
+        return;
+      }
+
+      if (cmd === 'open') {
+        const url = card.dataset.openUrl;
+        if (url) {
+          if (url.startsWith('http')) window.open(url, '_blank', 'noopener,noreferrer');
+          else void navigate(url);
+          setOutput(`opening ./${targetSlug}`);
+        }
+        return;
+      }
+
+      if (cmd === 'blog') {
+        const blogUrl = card.dataset.blogUrl;
+        if (blogUrl) {
+          void navigate(blogUrl);
+        } else {
+          setOutput(`./${targetSlug} has no linked blog yet — try "asi-talk" or "open"`);
+        }
+        return;
+      }
+
+      if (cmd === 'clear') {
+        pinnedSlugs.clear();
+        syncCardVisibility();
+        setOutput('cleared pinned tray');
+      }
+    };
+
+    const filterL1Tokens = () => {
+      const q = input.value.trim().toLowerCase().replace(/^\.\//, '');
+      const firstWord = q.split(/\s+/)[0] || '';
+      l1Tokens.forEach((btn) => {
+        const matchConst =
+          selectedConstellation === 'all' || btn.dataset.constellation === selectedConstellation;
+        const matchQuery =
+          !firstWord ||
+          (btn.dataset.search || '').includes(firstWord) ||
+          L2_SET.has(firstWord);
+        btn.hidden = !(matchConst && matchQuery);
+      });
+    };
+
+    const findBestRepoMatch = (token: string): string | null => {
+      const clean = token.trim().toLowerCase().replace(/^\.\//, '');
+      if (!clean) return null;
+      const exact = cards.find((c) => (c.dataset.slug || '').toLowerCase() === clean);
+      if (exact?.dataset.slug) return exact.dataset.slug;
+      const starts = cards.find(
+        (c) =>
+          (c.dataset.slug || '').toLowerCase().startsWith(clean) ||
+          (c.dataset.title || '').toLowerCase().startsWith(clean)
+      );
+      if (starts?.dataset.slug) return starts.dataset.slug;
+      const contains = cards.find(
+        (c) =>
+          (c.dataset.slug || '').toLowerCase().includes(clean) ||
+          (c.dataset.title || '').toLowerCase().includes(clean)
+      );
+      return contains?.dataset.slug ?? null;
+    };
+
+    const executeCliLine = (raw: string) => {
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      history.unshift(trimmed);
+      historyCursor = -1;
+
+      const parts = trimmed.split(/\s+/);
+      const first = parts[0].toLowerCase().replace(/^\.\//, '');
+      const second = parts[1]?.toLowerCase();
+
+      if (L2_SET.has(first)) {
+        void runL2Action(first, activeSlug);
+        return;
+      }
+
+      const matchedSlug = findBestRepoMatch(first);
+      if (matchedSlug) {
+        deployRepo(matchedSlug, true);
+        if (second && L2_SET.has(second)) {
+          void runL2Action(second, matchedSlug);
+        }
+        return;
+      }
+
+      setOutput(`unknown command or repo "${trimmed}". Try OculaVera, Swarms-Strategists, inspect, tea-bits, panda-tea, asi-think`);
+    };
+
+    input.addEventListener(
+      'input',
+      () => {
+        filterL1Tokens();
+        if (input.value.trim().length > 0) {
+          emitCabinEvent<CabinSignalDetail>('cabin:signal', { type: 'cli-typing' });
+        }
+      },
+      { signal }
+    );
+
+    input.addEventListener(
+      'keydown',
+      (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          executeCliLine(input.value);
+        } else if (ev.key === 'Tab') {
+          ev.preventDefault();
+          const firstVisible = l1Tokens.find((b) => !b.hidden);
+          if (firstVisible?.dataset.slug) {
+            input.value = firstVisible.dataset.slug;
+            filterL1Tokens();
+          }
+        } else if (ev.key === 'ArrowUp' && history.length > 0) {
+          ev.preventDefault();
+          historyCursor = Math.min(history.length - 1, historyCursor + 1);
+          input.value = history[historyCursor];
+        } else if (ev.key === 'ArrowDown' && historyCursor >= 0) {
+          ev.preventDefault();
+          historyCursor -= 1;
+          input.value = historyCursor >= 0 ? history[historyCursor] : '';
+        }
+      },
+      { signal }
+    );
+
+    execBtn?.addEventListener('click', () => executeCliLine(input.value), { signal });
+
+    l1Tokens.forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          const slug = btn.dataset.slug;
+          if (!slug) return;
+          input.value = slug;
+          deployRepo(slug, true);
+        },
+        { signal }
+      );
+    });
+
+    constFilters.forEach((chip) => {
+      chip.addEventListener(
+        'click',
+        () => {
+          selectedConstellation = chip.dataset.cliConstellation || 'all';
+          constFilters.forEach((c) => c.classList.toggle('is-active', c === chip));
+          filterL1Tokens();
+        },
+        { signal }
+      );
+    });
+
+    section.querySelectorAll<HTMLButtonElement>('[data-l2-global]').forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          const cmd = btn.dataset.l2Global;
+          if (cmd) void runL2Action(cmd, activeSlug);
+        },
+        { signal }
+      );
+    });
+
+    section.addEventListener(
+      'click',
+      (ev) => {
+        const target = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-card-cmd]');
+        if (!target) return;
+        const card = target.closest<HTMLElement>('[data-bespoke-card]');
+        const cmd = target.dataset.cardCmd;
+        const slug = card?.dataset.slug || activeSlug;
+        if (cmd) void runL2Action(cmd, slug);
+      },
+      { signal }
+    );
+
+    mandalaToggle?.addEventListener('click', toggleMandala, { signal });
+
+    mandalaNodes.forEach((node) => {
+      const deployFromMandala = () => {
+        const slug = node.dataset.mandalaDeploy;
+        if (slug) {
+          input.value = slug;
+          deployRepo(slug, true);
+          stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      };
+      node.addEventListener('click', deployFromMandala, { signal });
+      node.addEventListener(
+        'keydown',
+        (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            deployFromMandala();
+          }
+        },
+        { signal }
+      );
+    });
+
+    clearPinnedBtn?.addEventListener('click', () => void runL2Action('clear', activeSlug), { signal });
+
+    onCabinEvent<CabinSignalDetail>(
+      'cabin:signal',
+      (detail) => {
+        if (detail?.type === 'toggle-mandala') {
+          toggleMandala();
+        }
+      },
+      signal
+    );
+
+    deployRepo(activeSlug, false);
+  }
+
+  initCliCommandDeck();
+  document.addEventListener('astro:page-load', initCliCommandDeck);
+  document.addEventListener('astro:before-swap', () => {
+    cliAbort?.abort();
+    cliAbort = null;
+  });
+</script>
+
+<style>
+  .cli-deck-section {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .cli-deck-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .cli-deck-title {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    margin-top: 0.25rem;
+  }
+
+  .cli-bar {
+    padding: 1.15rem 1.25rem;
+    border-color: rgba(46, 229, 157, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .cli-prompt-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: rgba(6, 11, 14, 0.92);
+    border: 1px solid rgba(46, 229, 157, 0.35);
+  }
+
+  .cli-user {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--xeno-biolum);
+    white-space: nowrap;
+  }
+
+  .cli-main-input {
+    flex: 1 1 260px;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--panda-ceramic);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    padding: 0.35rem 0;
+  }
+
+  .cli-main-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .cli-exec-btn {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.78rem;
+  }
+
+  .cli-output-line {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--cozy-amber);
+    padding: 0 0.25rem;
+  }
+
+  .cli-constellations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .cli-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hull-border);
+    background: rgba(6, 11, 14, 0.68);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+
+  .cli-filter-chip.is-active,
+  .cli-filter-chip:hover {
+    border-color: var(--c-accent, var(--xeno-biolum));
+    color: var(--panda-ceramic);
+    background: rgba(46, 229, 157, 0.12);
+  }
+
+  .c-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cli-tier-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .cli-tier-label strong {
+    color: var(--sacred-gold);
+  }
+
+  /* ALL 55 REPO NAMES VISIBLE WITHOUT SCROLLING */
+  .cli-l1-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    padding: 0.15rem 0;
+  }
+
+  .l1-token {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.22rem 0.52rem;
+    border-radius: 6px;
+    border: 1px solid rgba(244, 244, 240, 0.11);
+    background: rgba(6, 11, 14, 0.78);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  }
+
+  .l1-token[hidden] {
+    display: none;
+  }
+
+  .l1-token:hover,
+  .l1-token.is-active {
+    border-color: var(--t-color, var(--xeno-biolum));
+    color: var(--panda-ceramic);
+    background: color-mix(in srgb, var(--t-color, #2EE59D) 16%, rgba(6, 11, 14, 0.9));
+  }
+
+  .t-sigil {
+    color: var(--t-color, var(--xeno-biolum));
+  }
+
+  .cli-l2-bar {
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(244, 244, 240, 0.08);
+  }
+
+  .cli-l2-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .l2-cmd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.26rem 0.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(216, 179, 106, 0.28);
+    background: rgba(11, 21, 25, 0.85);
+    cursor: pointer;
+    font-family: var(--font-mono);
+  }
+
+  .l2-cmd-pill:hover {
+    border-color: var(--xeno-biolum);
+  }
+
+  .l2-cmd-name {
+    font-size: 0.7rem;
+    color: var(--sacred-gold);
+    font-weight: 600;
+  }
+
+  .l2-cmd-hint {
+    font-size: 0.62rem;
+    color: var(--text-muted);
+  }
+
+  .active-card-stage {
+    margin-top: 1.35rem;
+  }
+
+  .pinned-tray-wrap {
+    margin-top: 1.75rem;
+  }
+
+  .pinned-tray-wrap[hidden] {
+    display: none;
+  }
+
+  .pinned-tray-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .pinned-cards-tray {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+    gap: 1.15rem;
+  }
+
+  /* Open Mandala Section Below Active Stage */
+  .cli-mandala-drawer {
+    margin-top: 2rem;
+    padding: 1.4rem;
+    border-color: rgba(216, 179, 106, 0.28);
+  }
+
+  .mandala-drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .mandala-map-title {
+    font-size: clamp(1.1rem, 2vw, 1.38rem);
+    margin-top: 0.25rem;
+  }
+
+  .mandala-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .mandala-svg-wrap[hidden] {
+    display: none;
+  }
+
+  .mandala-svg {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    display: block;
+    height: auto;
+  }
+
+  .mandala-node {
+    cursor: pointer;
+  }
+
+  .mandala-node.is-selected circle:last-child,
+  .mandala-node:hover circle:last-child {
+    stroke: #F4F4F0;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 8px rgba(46, 229, 157, 0.8));
+  }
+</style>

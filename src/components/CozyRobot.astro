@@ -1,0 +1,582 @@
+---
+// Free-roaming ASI Companion Agent (8 real poses across 2 spritesheets, out of any rectangular box)
+---
+
+<aside
+  id="cozy-robot-dock"
+  class="asi-free-entity"
+  data-pose="drink-bits"
+  transition:persist="cozy-robot"
+  aria-label="Agente ASI del puente"
+>
+  <!-- Floating Holographic Speech Projection stacked above the robot -->
+  <div id="robot-cabin-card" class="asi-holo-projection">
+    <div class="asi-holo-head">
+      <span class="asi-holo-tag" id="robot-thought-tag">Agente ASI · Bits 01</span>
+      <div class="asi-mini-ctrls">
+        <button type="button" id="asi-dock-corner-btn" class="asi-micro-btn" title="Alternar órbita libre / esquina">
+          ◎
+        </button>
+        <button type="button" id="robot-minimize-btn" class="asi-micro-btn" aria-label="Ocultar proyección holográfica" title="Plegar diálogo">
+          —
+        </button>
+      </div>
+    </div>
+
+    <p id="robot-thought-text" class="asi-thought-text" aria-live="polite">
+      He bajado un poco la gravedad en esta pestaña para que tus ideas floten sin hacer ruido.
+    </p>
+
+    <div class="asi-action-pills">
+      <button type="button" id="robot-btn-panda" class="asi-pill-btn asi-pill-tea" data-i18n="asi.btn_panda">
+        Té ↔ Bits
+      </button>
+      <button type="button" id="robot-btn-bits" class="asi-pill-btn" data-i18n="asi.btn_bits">
+        Beber Bits
+      </button>
+      <button type="button" id="robot-btn-think" class="asi-pill-btn" data-i18n="asi.btn_think">
+        Pensar
+      </button>
+      <button type="button" id="robot-btn-dance" class="asi-pill-btn" data-i18n="asi.btn_dance">
+        Celebrar
+      </button>
+      <button type="button" id="robot-btn-nonlinear" class="asi-pill-btn" data-i18n="asi.btn_nonlinear">
+        Señal No Lineal
+      </button>
+      <button type="button" id="robot-btn-png" class="asi-pill-btn">
+        PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- Free-floating Articulated ASI Body (Dual 2x2 Spritesheets = 8 real poses) -->
+  <button
+    id="robot-pilot-toggle"
+    type="button"
+    class="asi-avatar-trigger"
+    aria-expanded="true"
+    aria-controls="robot-cabin-card"
+    title="Agente ASI — Clic para alternar diálogo / Arrastra para mover"
+  >
+    <span class="asi-orbital-halo" aria-hidden="true"></span>
+    <span class="asi-sprite-body" aria-hidden="true"></span>
+
+    <!-- Animated Binary Bits Stream -->
+    <span class="asi-bits-stream" aria-hidden="true">
+      <span class="bit-glyph b1">1</span>
+      <span class="bit-glyph b2">0</span>
+      <span class="bit-glyph b3">1</span>
+      <span class="bit-glyph b4">0</span>
+    </span>
+
+    <span class="asi-thruster-glow" aria-hidden="true"></span>
+  </button>
+</aside>
+
+<script>
+  import { getCozyRobotEngine, type AsiPose } from '../lib/robot-engine';
+  import { getInitialEco } from '../lib/cabin-bus';
+
+  function mountFreeAsiEntity() {
+    const entity = document.getElementById('cozy-robot-dock');
+    const holo = document.getElementById('robot-cabin-card');
+    const avatarBtn = document.getElementById('robot-pilot-toggle');
+    const minBtn = document.getElementById('robot-minimize-btn');
+    const cornerBtn = document.getElementById('asi-dock-corner-btn');
+    const tagEl = document.getElementById('robot-thought-tag');
+    const textEl = document.getElementById('robot-thought-text');
+    const nonlinearBtn = document.getElementById('robot-btn-nonlinear');
+    const pandaBtn = document.getElementById('robot-btn-panda');
+    const bitsBtn = document.getElementById('robot-btn-bits');
+    const thinkBtn = document.getElementById('robot-btn-think');
+    const danceBtn = document.getElementById('robot-btn-dance');
+    const pngBtn = document.getElementById('robot-btn-png');
+
+    if (!entity || !holo || !avatarBtn || !tagEl || !textEl) return;
+
+    const engine = getCozyRobotEngine();
+    let pinnedToCorner = false;
+    let manualDragOffset: { x: number; y: number } | null = null;
+    let currentAnchorSelector: string | null = '#asi-hero-perch';
+
+    const applyCollapsed = (collapsed: boolean) => {
+      entity.classList.toggle('is-collapsed', collapsed);
+      avatarBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      holo.hidden = collapsed;
+    };
+
+    const applyPose = (pose: AsiPose) => {
+      entity.dataset.pose = pose;
+    };
+
+    const repositionEntity = () => {
+      if (getInitialEco() || window.innerWidth < 1024 || pinnedToCorner) {
+        entity.style.left = '';
+        entity.style.top = '';
+        entity.style.right = '1rem';
+        entity.style.bottom = '1rem';
+        entity.classList.remove('is-roaming');
+        return;
+      }
+
+      if (manualDragOffset) {
+        entity.style.right = 'auto';
+        entity.style.bottom = 'auto';
+        entity.style.left = `${manualDragOffset.x}px`;
+        entity.style.top = `${manualDragOffset.y}px`;
+        entity.classList.add('is-roaming');
+        return;
+      }
+
+      const anchor = currentAnchorSelector ? document.querySelector(currentAnchorSelector) : null;
+      if (!anchor) {
+        entity.style.left = '';
+        entity.style.top = '';
+        entity.style.right = '1.25rem';
+        entity.style.bottom = '1.25rem';
+        entity.classList.remove('is-roaming');
+        return;
+      }
+
+      const rect = anchor.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > window.innerHeight + 120) {
+        entity.style.left = '';
+        entity.style.top = '';
+        entity.style.right = '1.25rem';
+        entity.style.bottom = '1.25rem';
+        entity.classList.remove('is-roaming');
+        return;
+      }
+
+      const entityW = entity.offsetWidth || 295;
+      const entityH = entity.offsetHeight || 280;
+
+      let targetX = rect.right - entityW * 0.55;
+      let targetY = rect.top + 12;
+
+      if (currentAnchorSelector === '#asi-hero-perch') {
+        targetX = rect.left + (rect.width - entityW) * 0.5;
+        targetY = rect.bottom - entityH + 10;
+      } else if (currentAnchorSelector === '#cli-command-bar') {
+        targetX = Math.min(window.innerWidth - entityW - 18, rect.right - entityW * 0.35);
+        targetY = rect.top - entityH * 0.35;
+      } else if (currentAnchorSelector === '#active-card-stage') {
+        targetX = Math.min(window.innerWidth - entityW - 18, rect.right - entityW * 0.65);
+        targetY = Math.max(76, rect.top - 24);
+      }
+
+      const clampedX = Math.max(16, Math.min(window.innerWidth - entityW - 16, targetX));
+      const clampedY = Math.max(74, Math.min(window.innerHeight - entityH - 16, targetY));
+
+      entity.style.right = 'auto';
+      entity.style.bottom = 'auto';
+      entity.style.left = `${Math.round(clampedX)}px`;
+      entity.style.top = `${Math.round(clampedY)}px`;
+      entity.classList.add('is-roaming');
+    };
+
+    applyCollapsed(engine.isCollapsedDefault());
+
+    engine.init({
+      onThought: (thought) => {
+        tagEl.textContent = thought.tag;
+        textEl.textContent = thought.text;
+        entity.classList.remove('is-speaking');
+        void entity.offsetWidth;
+        entity.classList.add('is-speaking');
+        if (entity.classList.contains('is-collapsed') && window.innerWidth >= 768) {
+          applyCollapsed(false);
+        }
+      },
+      onPoseChange: applyPose,
+      onMoveAnchor: (selector) => {
+        currentAnchorSelector = selector;
+        manualDragOffset = null;
+        requestAnimationFrame(repositionEntity);
+      },
+      onCollapseChange: applyCollapsed,
+    });
+
+    requestAnimationFrame(repositionEntity);
+
+    if (entity.dataset.bound === '1') return;
+    entity.dataset.bound = '1';
+
+    let repositionRaf: number | null = null;
+    const scheduleReposition = () => {
+      if (repositionRaf !== null) return;
+      repositionRaf = requestAnimationFrame(() => {
+        repositionRaf = null;
+        repositionEntity();
+      });
+    };
+
+    window.addEventListener('scroll', scheduleReposition, { passive: true });
+    window.addEventListener('resize', scheduleReposition, { passive: true });
+
+    let dragging = false;
+    let dragMoved = false;
+    let startPointerX = 0;
+    let startPointerY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+
+    avatarBtn.addEventListener('pointerdown', (ev) => {
+      if (window.innerWidth < 1024) return;
+      dragging = true;
+      dragMoved = false;
+      const r = entity.getBoundingClientRect();
+      startPointerX = ev.clientX;
+      startPointerY = ev.clientY;
+      startLeft = r.left;
+      startTop = r.top;
+    });
+
+    window.addEventListener(
+      'pointermove',
+      (ev) => {
+        if (!dragging) return;
+        const dx = ev.clientX - startPointerX;
+        const dy = ev.clientY - startPointerY;
+        if (Math.abs(dx) + Math.abs(dy) > 6) {
+          dragMoved = true;
+          pinnedToCorner = false;
+          manualDragOffset = {
+            x: Math.max(12, Math.min(window.innerWidth - entity.offsetWidth - 12, startLeft + dx)),
+            y: Math.max(70, Math.min(window.innerHeight - entity.offsetHeight - 12, startTop + dy)),
+          };
+          repositionEntity();
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+    });
+
+    avatarBtn.addEventListener('click', () => {
+      if (dragMoved) {
+        dragMoved = false;
+        return;
+      }
+      const next = !entity.classList.contains('is-collapsed');
+      applyCollapsed(next);
+      engine.saveCollapsedState(next);
+    });
+
+    minBtn?.addEventListener('click', () => {
+      applyCollapsed(true);
+      engine.saveCollapsedState(true);
+    });
+
+    cornerBtn?.addEventListener('click', () => {
+      pinnedToCorner = !pinnedToCorner;
+      manualDragOffset = null;
+      cornerBtn.title = pinnedToCorner ? 'Soltar en órbita libre' : 'Aparcar en esquina';
+      repositionEntity();
+    });
+
+    nonlinearBtn?.addEventListener('click', () => void engine.speakNonlinear());
+    pandaBtn?.addEventListener('click', () => void engine.observePanda());
+    bitsBtn?.addEventListener('click', () => void engine.pourBits());
+    thinkBtn?.addEventListener('click', () => void engine.deepThink());
+    danceBtn?.addEventListener('click', () => void engine.danceBits());
+    pngBtn?.addEventListener('click', () => engine.openCardExporter());
+  }
+
+  mountFreeAsiEntity();
+  document.addEventListener('astro:page-load', mountFreeAsiEntity);
+</script>
+
+<style>
+  .asi-free-entity {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 88;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: min(305px, calc(100vw - 1.5rem));
+    pointer-events: none;
+    transition:
+      left 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      right 0.45s ease,
+      bottom 0.45s ease;
+  }
+
+  .asi-free-entity.is-collapsed {
+    max-width: 148px;
+  }
+
+  .asi-holo-projection {
+    pointer-events: auto;
+    max-width: 295px;
+    padding: 0.68rem 0.85rem;
+    border-radius: 16px;
+    background: rgba(6, 11, 14, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(245, 176, 86, 0.36);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.5),
+      0 0 24px rgba(245, 176, 86, 0.12);
+  }
+
+  .asi-holo-projection[hidden] {
+    display: none;
+  }
+
+  .asi-holo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .asi-holo-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--cozy-amber);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .asi-mini-ctrls {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .asi-micro-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 244, 240, 0.14);
+    background: rgba(11, 21, 25, 0.75);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .asi-micro-btn:hover {
+    border-color: var(--cozy-amber);
+    color: var(--cozy-amber);
+  }
+
+  .asi-thought-text {
+    font-size: 0.83rem;
+    line-height: 1.46;
+    color: var(--panda-ceramic);
+    margin-bottom: 0.55rem;
+  }
+
+  .asi-free-entity.is-speaking .asi-thought-text {
+    animation: asi-fade 0.3s ease-out;
+  }
+
+  .asi-action-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .asi-pill-btn {
+    padding: 0.22rem 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(244, 244, 240, 0.14);
+    background: rgba(11, 21, 25, 0.84);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    cursor: pointer;
+  }
+
+  .asi-pill-btn:hover {
+    border-color: var(--cozy-amber);
+    color: var(--cozy-amber);
+  }
+
+  .asi-pill-tea {
+    border-color: rgba(46, 229, 157, 0.38);
+    color: var(--xeno-biolum);
+  }
+
+  .asi-avatar-trigger {
+    pointer-events: auto;
+    position: relative;
+    flex-shrink: 0;
+    width: 124px;
+    height: 124px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: grab;
+    animation: asi-hover-float 4.2s ease-in-out infinite;
+  }
+
+  .asi-avatar-trigger:active {
+    cursor: grabbing;
+  }
+
+  .asi-orbital-halo {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px dashed rgba(245, 176, 86, 0.42);
+    animation: asi-halo-rot 26s linear infinite;
+    pointer-events: none;
+  }
+
+  .asi-sprite-body {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background-image: url('/assets/generated/asi-robot-spritesheet.jpg');
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+    background-position: 0% 0%;
+    -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 96%);
+    mask-image: radial-gradient(circle, #000 62%, transparent 96%);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+
+  /* Sheet 1 Poses (1-4) */
+  .asi-free-entity[data-pose='hover'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet.jpg');
+    background-position: 0% 0%;
+  }
+
+  .asi-free-entity[data-pose='drink-bits'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet.jpg');
+    background-position: 100% 0%;
+  }
+
+  .asi-free-entity[data-pose='toast-bits'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet.jpg');
+    background-position: 0% 100%;
+  }
+
+  .asi-free-entity[data-pose='scan'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet.jpg');
+    background-position: 100% 100%;
+    filter: drop-shadow(0 0 18px rgba(245, 176, 86, 0.45));
+  }
+
+  /* Sheet 2 Poses (5-8) */
+  .asi-free-entity[data-pose='pour-bits'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet-2.jpg');
+    background-position: 0% 0%;
+  }
+
+  .asi-free-entity[data-pose='deep-think'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet-2.jpg');
+    background-position: 100% 0%;
+    filter: drop-shadow(0 0 16px rgba(216, 179, 106, 0.42));
+  }
+
+  .asi-free-entity[data-pose='zero-g-dance'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet-2.jpg');
+    background-position: 0% 100%;
+    filter: drop-shadow(0 0 18px rgba(46, 229, 157, 0.48));
+  }
+
+  .asi-free-entity[data-pose='cozy-nap'] .asi-sprite-body {
+    background-image: url('/assets/generated/asi-robot-spritesheet-2.jpg');
+    background-position: 100% 100%;
+  }
+
+  .asi-thruster-glow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(46, 229, 157, 0.65), rgba(245, 176, 86, 0.35), transparent 75%);
+    filter: blur(4px);
+    animation: thruster-pulse 2.2s ease-in-out infinite;
+  }
+
+  .asi-bits-stream {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .asi-free-entity[data-pose='drink-bits'] .asi-bits-stream,
+  .asi-free-entity[data-pose='toast-bits'] .asi-bits-stream,
+  .asi-free-entity[data-pose='pour-bits'] .asi-bits-stream,
+  .asi-free-entity[data-pose='zero-g-dance'] .asi-bits-stream {
+    opacity: 1;
+  }
+
+  .bit-glyph {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--xeno-biolum);
+    text-shadow: 0 0 8px rgba(46, 229, 157, 0.85);
+    animation: bit-fall 2.1s linear infinite;
+  }
+
+  .b1 { left: 72%; top: 18%; animation-delay: 0s; }
+  .b2 { left: 82%; top: 26%; animation-delay: 0.55s; color: #F5B056; }
+  .b3 { left: 66%; top: 12%; animation-delay: 1.1s; }
+  .b4 { left: 76%; top: 30%; animation-delay: 1.55s; }
+
+  @keyframes asi-hover-float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-7px) rotate(1deg); }
+  }
+
+  @keyframes asi-halo-rot {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes thruster-pulse {
+    0%, 100% { opacity: 0.65; transform: translateX(-50%) scaleX(0.95); }
+    50% { opacity: 1; transform: translateX(-50%) scaleX(1.18); }
+  }
+
+  @keyframes bit-fall {
+    0% { opacity: 0; transform: translate(8px, -12px) scale(0.8); }
+    35% { opacity: 0.95; }
+    100% { opacity: 0; transform: translate(-14px, 16px) scale(1.05); }
+  }
+
+  @keyframes asi-fade {
+    from { opacity: 0.35; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .asi-free-entity {
+      right: 0.65rem;
+      bottom: 0.65rem;
+      align-items: flex-end;
+      max-width: calc(100vw - 1.3rem);
+    }
+
+    .asi-avatar-trigger {
+      width: 88px;
+      height: 88px;
+    }
+
+    .asi-holo-projection {
+      max-width: min(260px, calc(100vw - 36px));
+      padding: 0.6rem 0.72rem;
+    }
+  }
+</style>
