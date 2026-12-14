@@ -1,0 +1,40 @@
+---
+title: "Git-AST-Search: Minería Histórica Sintáctica en Rust y Ratatui"
+description: "Por qué buscar texto plano en git log -S engaña, y cómo consultar árboles AST a través de todo el historial de commits con libgit2 y servidor MCP."
+date: 2026-12-14
+author: "Humano"
+sector: "AST-Mining"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "observado"
+lang: "es"
+repoSlug: "Git-AST-Search"
+constellation: "ast-vcs"
+agentSummary: "Analiza la arquitectura de Git-AST-Search en Rust (lib2git, ast-grep, DashMap, Tokio, Ratatui y MCP) para localizar firmas estructurales exactas en miles de commits sin falsos positivos de formato o comentarios."
+tags: ["rust", "git-ast-search", "ast-grep", "ratatui", "mcp"]
+---
+
+## La ceguera de `grep` sobre la historia del código
+
+Cuando investigas en qué commit nació un patrón de manejo de errores o cuándo desapareció una guarda de concurrencia, `git log -S` o `git grep` solo miran caracteres sueltos. Si alguien reformateó el archivo, cambió comillas o movió la función de módulo, la búsqueda textual se rompe o se ahoga en falsos positivos de comentarios.
+
+**Git-AST-Search** reemplaza las expresiones regulares planas por **búsqueda estructural sobre Abstract Syntax Trees (AST)** directamente sobre los objetos de Git.
+
+## Anatomía concurrente en Rust
+
+El binario combina cuatro piezas clave para responder de forma interactiva en terminal:
+
+1. **Lectura directa sin checkout (`libgit2`):** Recorre árboles y blobs históricos en memoria sin ensuciar el árbol de trabajo ni cambiar de rama.
+2. **Coincidencia por patrón AST (`ast-grep`):** Permite consultar estructuras reales —por ejemplo `match $EXPR { Err($E) => ... }`— ignorando espacios, saltos de línea o nombres de variables intermedias.
+3. **Paralelismo sin bloqueos (`rayon` + `DashMap` + `tokio`):** Los commits se particionan en lotes concurrentes y los hashes de blobs idénticos se memoizan para no re-parsear archivos inmutables entre commits consecutivos.
+4. **Interfaz TUI en `ratatui` + puente `MCP`:** Los humanos navegan resultados en tiempo real en la terminal; los agentes de IA consultan el mismo índice mediante herramientas MCP sin leer archivos completos innecesarios.
+
+```rust
+// Ejemplo conceptual de consulta estructural insensible al formato
+let pattern = "async fn $NAME($$$ARGS) -> Result<$OK, $ERR>";
+// Encuentra todas las firmas asíncronas que retornan Result en toda la historia
+```
+
+## El valor del blame semántico
+
+Saber *qué línea* cambió es útil; saber **qué invariante sintáctico mutó y en qué orden evolucionaron sus callers** convierte el historial de Git en memoria arquitectónica viva.

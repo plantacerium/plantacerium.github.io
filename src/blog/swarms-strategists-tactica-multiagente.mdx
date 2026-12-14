@@ -1,0 +1,34 @@
+---
+title: "Swarms Strategists: Videojuego Táctico de Enjambres en Godot"
+description: "Cómo pasar del control rígido unidad-por-unidad a un videojuego en Godot donde escuadrones autónomos negocian, divergen y forman coaliciones a 60 FPS."
+date: 2026-12-13
+author: "Híbrido"
+sector: "Godot-Swarm-RTS"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "Swarms-Strategists"
+constellation: "juegos-bio"
+agentSummary: "Documenta la arquitectura en Godot de Swarms Strategists: instanciación masiva con MultiMeshInstance3D, fuerzas vectoriales y boids tácticos en GDScript, doctrina Tesis-Síntesis-Antítesis y coaliciones emergentes."
+tags: ["swarms-strategists", "godot", "gdscript", "rts", "multi-agent"]
+---
+
+## Del clic micro-gestionado a la doctrina de enjambre en Godot
+
+En la estrategia clásica en tiempo real, el jugador termina compitiendo en velocidad de clics para arrastrar cajas sobre docenas de naves idénticas. **Swarms Strategists** —desarrollado en **Godot**— propone otra relación con la batalla: no das micro-órdenes de píxel a píxel, sino **doctrina, prioridades de pregunta y umbrales de coalición** a escuadrones autónomos que deciden en vuelo.
+
+## Arquitectura del motor en Godot
+
+Para mantener cientos de unidades moviéndose con fluidez y telemetría legible en tiempo real, la escena en Godot separa la simulación del renderizado:
+
+1. **Renderizado masivo con `MultiMeshInstance3D`:** En lugar de instanciar cientos de nodos pesados con árboles de escena individuales, los escuadrones comparten buffers de transformación actualizados en lote cada frame físico (`_physics_process`), logrando estabilidad a 60 FPS incluso en escaramuzas densas.
+2. **Grilla espacial y fuerzas de flotilla:** Cada unidad evalúa únicamente vecinos dentro de su celda espacial (separación, alineación de vector y atracción hacia el ancla del escuadrón), evitando comparaciones cuadráticas $O(n^2)$.
+3. **Máquinas de doctrina:** Los comandantes de ala alternan dinámicamente entre tres geometrías según la presión energética del sector:
+   - **Malla Hexagonal Cohesiva:** Maximiza cobertura mutua de sensores y defensa ante flanqueos rápidos.
+   - **Rutas *Physarum*:** Refuerza vectores donde hay flujo real de recursos y abandona corredores estériles sin esperar orden manual.
+   - **Anillo Orbital:** Conserva una reserva rotatoria lista para colapsar sobre brechas críticas.
+
+## Dialéctica Tesis — Síntesis — Antítesis en combate
+
+Inspirado en `MRHLG-Swarm-Engine`, cada facción ejecuta un ciclo de tres voces internas antes de sellar una maniobra: una propone presión ofensiva, otra audita riesgo logístico y la tercera sintetiza la formación resultante. Ver dos flotas en Godot cambiar de geometría en mitad del cruce convierte cada enfrentamiento en un diálogo táctico vivo.

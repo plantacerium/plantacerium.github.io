@@ -1,0 +1,35 @@
+---
+title: "OculaVera: Cinematografía Computacional Determinista en 2.69 MB"
+description: "Exprimir sensores móviles con Camera2 NDK, C++20, fusión multi-frame OMAX, Drizzle e IRIS 13-EV frente al filtro automático."
+date: 2026-12-13
+author: "Humano"
+sector: "Computational-Optics"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "observado"
+lang: "es"
+repoSlug: "OculaVera"
+constellation: "cinema-shaders"
+agentSummary: "Detalla el pipeline nativo de OculaVera (Camera2 NDK + C++20, fusión OMAX/Drizzle, rango 13-EV) y su contraparte desktop en WebGPU + Rust/Tauri, priorizando física óptica real sobre filtros plásticos."
+tags: ["oculavera", "cpp20", "camera2-ndk", "computational-photography", "webgpu"]
+---
+
+## Contra el filtro automático
+
+La mayoría de las cámaras móviles contemporáneas sustituyen la óptica por maquillaje agresivo: piel alisada, cielos saturados de forma idéntica y nitidez artificial que destruye la textura real de la luz. **OculaVera** nace en dirección opuesta: tratar el sensor del teléfono como una película cruda donde cada fotón capturado conserva su intención física.
+
+Todo el núcleo ejecutable cabe en **2.69 MB** precisamente porque elimina dependencias decorativas y baja directamente a **Camera2 NDK** y **C++20**.
+
+## Pipeline OMAX, Drizzle e IRIS 13-EV
+
+Cuando se dispara una ráfaga en condiciones de contraste extremo o penumbra, el sistema ejecuta tres fases deterministas:
+
+1. **Captura cruda controlada (Camera2 NDK):** Bloqueo explícito de tiempo de exposición, sensibilidad ISO y plano focal sin interferencia de post-procesado opaco del fabricante.
+2. **Alineación subpíxel y Drizzle:** Las micro-vibraciones naturales de la mano humana se convierten en información geométrica útil para reconstruir detalle por encima de la rejilla Bayer nativa.
+3. **Fusión tonal IRIS 13-EV:** Compresión suave de altas luces y preservación de sombras profundas manteniendo grano orgánico y respuesta cromática cinematográfica.
+
+## Del bolsillo al laboratorio: OculaVera Studio Alchemy
+
+El flujo móvil enlaza de forma natural con **OculaVera Studio Alchemy** en escritorio (Rust/Tauri + WebGPU + integración local con ComfyUI): una vez capturada la luz con fidelidad determinista, el artista decide qué revelado aplicar sobre un negativo digital honesto.
+
+> Capturar luz con precisión es una forma educada de discutir con la entropía sin mentirle al sensor.

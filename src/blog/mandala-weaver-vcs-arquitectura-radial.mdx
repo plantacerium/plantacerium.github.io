@@ -1,0 +1,41 @@
+---
+title: "Mandala-Weaver-VCS: Cuando la Historia del Código Deja de Ser una Línea Plana"
+description: "Arquitectura radial de versiones en Rust con anillos concéntricos, mónadas AST y el momento de self-hosting."
+date: 2026-12-10
+author: "Humano"
+sector: "AST-VCS"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "Mandala-Weaver-VCS"
+constellation: "ast-vcs"
+agentSummary: "Describe la transición de un historial Git lineal basado en diffs de texto a una topología radial en Rust (Mandala-Weaver-VCS) donde las unidades lógicas AST emanan en anillos concéntricos y se inspeccionan por servidor MCP."
+tags: ["rust", "ast", "vcs", "mandala-weaver-vcs", "mcp"]
+---
+
+## Por qué la línea recta ya no alcanza
+
+El control de versiones tradicional trata un programa como si fuera una pila de archivos de texto que cambian línea por línea sobre un eje cronológico único. Esa abstracción funcionó bien cuando la unidad de colaboración era un parche humano semanal; hoy, cuando enjambres de agentes y desarrolladores editan funciones, invariantes y contratos en paralelo, un historial plano oculta la geometría real del sistema.
+
+**Mandala-Weaver-VCS** nace de una pregunta directa: *¿qué ocurre si el repositorio se representa como un mandala espacial en lugar de una cinta secuencial?*
+
+## Anatomía de los anillos concéntricos
+
+En lugar de apilar commits como vagones de tren, la arquitectura separa tres dimensiones:
+
+1. **Núcleo Inmutable (Centro):** Contiene las definiciones de tipos raíz, protocolos de dominio y axiomas que rara vez cambian pero sostienen todo el grafo.
+2. **Anillos de Emanación (AST Mónadas):** Cada módulo o función se indexa por su identidad sintáctica (`ast-grep` + grafos estructurales en Rust), no solo por su número de línea. Si una función se mueve de archivo sin cambiar su cuerpo semántico, conserva su traza radial.
+3. **Ejes de Cooperación:** Las ramas dejan de competir por sobrescribir el mismo archivo plano y pasan a negociar nodos en un espacio vectorial/matricial (`nalgebra` + almacenamiento estructurado).
+
+## El umbral del Self-Hosting
+
+El momento decisivo de cualquier herramienta de software ocurre cuando logra cartografiar su propio código fuente. Al indexar `Mandala-Weaver-VCS` sobre sí mismo junto con `Git-AST-Search`, emergieron patrones invisibles en `git log`:
+
+- Módulos periféricos que acumulaban alta rotación sintáctica sin alterar la firma pública.
+- Puntos de acoplamiento silencioso entre el parser y la capa de almacenamiento.
+- Ramas experimentales que convergían hacia la misma forma AST por rutas distintas.
+
+## Puente directo hacia enjambres IA (MCP)
+
+Exponer este grafo radial mediante un servidor MCP permite que un agente consulte *"qué invariantes rodean a esta función"* en lugar de consumir miles de tokens leyendo diffs históricos ruidosos. Menos entropía de contexto, mayor precisión determinista.

@@ -1,0 +1,68 @@
+---
+title: "OculaVera Studio Alchemy: Revelado Óptico Local en WebGPU, Rust y Tauri"
+description: "Cómo pasar de un binario móvil Camera2 NDK de 2.69 MB a un laboratorio de revelado computacional soberano sobre GPU local, sin suscripciones ni telemetría."
+date: 2026-12-10
+author: "Híbrido"
+sector: "Cinematografía & WebGPU"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "Oculavera-Studio-Alchemy"
+constellation: "cinema-shaders"
+agentSummary: "Arquitectura de Oculavera-Studio-Alchemy: revelado DNG/RAW determinista con shaders WebGPU, núcleo Rust/Tauri y nodos opcionales ComfyUI en hardware propio."
+tags: ["oculavera", "webgpu", "rust", "tauri", "color-science", "computational-photography"]
+readTime: 6
+---
+
+Cuando capturas una escena con **OculaVera** en Android, la fotografía todavía no ha terminado: apenas ha empezado su vida como archivo de datos honestos (13 pasos de rango dinámico sin curvas destructivas ni máscaras de nitidez artificiales). **OculaVera Studio Alchemy** nace para responder qué ocurre *después*, en el escritorio, cuando quieres revelar esos negativos con la misma pureza óptica pero sin entregar tu archivo visual a una nube ajena.
+
+## El principio de producción: cero magia opaca
+
+En los reveladores comerciales modernos abundan los deslizadores mágicos que esconden media docena de heurísticas no documentadas. Un pequeño ajuste en *Claridad* modifica simultáneamente contraste local, saturación de medios tonos y halo en bordes altos.
+
+En **OculaVera Studio Alchemy**, inspirado por el sello estrictamente de producción de `@Oculaverse`, cada etapa del pipeline corresponde a una transformación matemática auditable en **WGSL (WebGPU Shading Language)**:
+
+<table>
+  <thead>
+    <tr>
+      <th>Etapa</th>
+      <th>Dominio matemático</th>
+      <th>Salida verificable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Linealización DNG</strong></td>
+      <td>Espacio cámara nativo → XYZ</td>
+      <td>Conservación estricta de energía sin recorte prematuro</td>
+    </tr>
+    <tr>
+      <td><strong>2. Matematización Film-Curve</strong></td>
+      <td>Función logística suave + hombros de película</td>
+      <td>Roll-off orgánico en altas luces (<code>13-EV → sRGB/P3</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>3. Grano Espectral Físico</strong></td>
+      <td>Ruido azul anisotrópico dependiente de luminancia</td>
+      <td>Textura orgánica coherente con el tamaño del haluro</td>
+    </tr>
+    <tr>
+      <td><strong>4. Orquestación Local IA</strong></td>
+      <td>Puente opcional hacia grafos locales <code>ComfyUI</code></td>
+      <td>Restauración o reiluminación bajo supervisión humana</td>
+    </tr>
+  </tbody>
+</table>
+
+## ¿Por qué Rust + Tauri + WebGPU?
+
+Elegir **Tauri** con núcleo en **Rust** no responde a moda tecnológica, sino a latencia de E/S y huella de memoria:
+
+1. **Decodificación paralela sin bloqueo:** Leer secuencias de negativos DNG de 16 bits por canal exige asignadores predecibles y cero pausas de recolector de basura mientras el usuario mueve una curva de tono a 120 Hz.
+2. **Compute Shaders universales:** WebGPU permite escribir la física del sensor una sola vez en WGSL y ejecutarla tanto en la GPU dedicada del estudio como en navegadores modernos con aceleración gráfica nativa.
+3. **Soberanía de modelos:** Cuando se enlazan nodos de **ComfyUI**, la transferencia ocurre por memoria o localhost sin subir ni un píxel fuera de la máquina del autor.
+
+## Alquimia no significa improvisación
+
+La palabra *alquimia* suele asociarse con misterio, pero históricamente fue metalurgia paciente y registro meticuloso de proporciones. En `@Oculaverse`, mostrar solo piezas terminadas de producción obliga a respetar la luz original de la captura: si la escena real tenía penumbra cálida de tungsteno y verde clorofila, el revelado la honra en lugar de aplanarla al brillo uniforme de las redes sociales.

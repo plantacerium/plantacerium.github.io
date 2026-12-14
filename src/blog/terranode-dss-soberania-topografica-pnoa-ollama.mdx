@@ -1,0 +1,30 @@
+---
+title: "TerraNode DSS: Soberanía Topográfica Local con PNOA y Ollama"
+description: "Acoplar datos reales de elevación del terreno, bases embebidas y modelos locales sin entregar el territorio ni los cálculos a la nube."
+date: 2026-12-13
+author: "Híbrido"
+sector: "Local-GIS"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "TerraNode-DSS"
+constellation: "juegos-bio"
+agentSummary: "Describe cómo TerraNode DSS integra modelos digitales del terreno PNOA, cálculo espacial local en Python/GLSL y razonamiento asistido por Ollama sin dependencias remotas obligatorias."
+tags: ["terranode-dss", "pnoa", "gis", "ollama", "local-first"]
+---
+
+## El silicio también pisa piedra y agua
+
+Buena parte de la analítica geográfica actual exige subir capas vectoriales y consultas sensibles a servidores de terceros. **TerraNode DSS** parte de una convicción distinta: un sistema de soporte a decisiones sobre el territorio debe poder operar en un portátil sin conexión en mitad del monte.
+
+## Pila soberana en cuatro capas
+
+- **Ingesta topográfica real (PNOA):** Lectura de modelos digitales de elevación (MDE) en cuadrículas locales para derivar pendientes, cuencas de escorrentía y exposición solar.
+- **Visualización acelerada en GPU (GLSL):** Renderizado rápido de curvas de nivel, sombreado de relieve y capas de riesgo térmico directamente en la tarjeta local.
+- **Estado embebido (`Turso` / SQLite local):** Registro determinista de escenarios evaluados y parámetros de simulación sin latencia de red.
+- **Asistente contextual (`Ollama`):** Traducción de métricas geomorfológicas (pendiente media, índice topográfico de humedad) a resúmenes comprensibles sin enviar datos fuera de la máquina.
+
+## Por qué importa la soberanía del mapa
+
+Cuando la herramienta cabe en hardware doméstico, un técnico forestal, una comunidad rural o un investigador independiente conservan el control completo sobre sus escenarios. La nube pasa de requisito obligatorio a simple canal opcional de respaldo.

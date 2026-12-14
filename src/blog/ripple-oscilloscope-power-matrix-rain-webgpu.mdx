@@ -1,0 +1,25 @@
+---
+title: "RippleOscilloscope & PowerMatrixRain: Señales WebGPU de Alta Frecuencia"
+description: "Cómo traducir audio en tiempo real y flujos matriciales programables a shaders WebGPU/WGPU en Rust y JavaScript."
+date: 2026-12-10
+author: "Humano"
+sector: "WebGPU-Signals"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "RippleOscilloscope"
+constellation: "cinema-shaders"
+agentSummary: "Detalla cómo RippleOscilloscope y PowerMatrixRain emplean WebGPU/WGPU y buffers de cómputo en GPU para renderizar ondas de audio y cascadas de símbolos sin cuellos de botella en CPU."
+tags: ["webgpu", "wgpu", "rust", "oscilloscope", "shaders"]
+---
+
+## Cuando el DOM no alcanza para 60 o 120 FPS de ondas
+
+Dibujar miles de muestras de audio o decenas de miles de glifos en caída continua manipulando nodos HTML satura el hilo principal en milisegundos. **RippleOscilloscope** y **PowerMatrixRain** trasladan el peso matemático directamente a **WGPU / WebGPU**.
+
+## Claves del pipeline gráfico
+
+- **Buffers compartidos de muestras (`RippleOscilloscope`):** Las ventanas PCM procedentes de Web Audio entran en un `StorageBuffer` GPU que el shader de fragmentos interpola mediante curvas de fósforo con decaimiento exponencial.
+- **Lluvia programable (`PowerMatrixRain`):** En lugar de un efecto decorativo fijo, cada columna lee reglas dinámicas de densidad, velocidad y paleta desde uniformes configurables en Rust.
+- **Instrumentos visuales, no solo fondos:** Un buen osciloscopio te permite *ver* la fase, la saturación armónica y el silencio con la misma nitidez que un instrumento físico de laboratorio.

@@ -1,0 +1,27 @@
+---
+title: "Silice Spec Engine: Eliminar la Entropía de Contexto con AST + Git"
+description: "Arquitectura Spec-as-Source en Rust para mantener sincronizada una única fuente ontológica entre especificaciones y código."
+date: 2026-12-08
+author: "Humano"
+sector: "Spec-Engine"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "Silice-Protocol-AI-Driven-Development-Self-Indexing-Spec-Engine"
+constellation: "ast-vcs"
+agentSummary: "Detalla Silice Spec Engine: auto-indexación AST en Rust vinculada al ciclo de vida Git para entregar a los agentes IA un mapa ontológico compacto en lugar de volcar archivos crudos."
+tags: ["silice-protocol", "rust", "ast", "spec-as-source", "ai-dev"]
+---
+
+## El desperdicio silencioso de tokens
+
+Cada vez que un agente de desarrollo lee archivos enteros repetidamente para recordar qué firma tiene una función o qué archivo define cierto tipo, la ventana de contexto se llena de ruido. Con el tiempo aparece la **entropía de contexto**: documentación desactualizada por un lado y código que evolucionó por otro.
+
+**Silice Spec Engine** aborda el problema desde la raíz combinando **Spec-as-Source**, **auto-indexación AST** y **eventos del ciclo de vida de Git** en Rust.
+
+## Cómo funciona la ontología viva
+
+1. **Extracción determinista del AST:** En cada commit o cambio relevante, el motor extrae símbolos públicos, contratos de tipos y aristas de dependencia sin intervención manual.
+2. **Consolidación en grafo único (`SIliceCodeBaseMapper`):** El código real y la especificación comparten un mismo identificador estable, haciendo imposible que un rename rompa silenciosamente el documento sin alerta.
+3. **Paridad con habilidades (`Agent-Skill-Architecture-and-Code-Parity`):** Las instrucciones que leen los agentes apuntan a nodos reales verificados del grafo, reduciendo alucinaciones de rutas o símbolos inexistentes.

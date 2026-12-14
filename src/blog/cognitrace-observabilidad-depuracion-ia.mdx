@@ -1,0 +1,49 @@
+---
+title: "CogniTrace: Convertir Trazas de Ejecución en Inteligencia Depurable para IA"
+description: "Por qué volcar 50.000 líneas de logs crudos ciega tanto a humanos como a agentes, y cómo CogniTrace comprime trazas en grafos causales accionables."
+date: 2026-12-10
+author: "Híbrido"
+sector: "Observabilidad & Depuración IA"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "CogniTrace"
+constellation: "ast-vcs"
+agentSummary: "Arquitectura de CogniTrace: compresión causal de stack traces y spans de latencia en resúmenes estructurados aptos para ventanas de contexto limitadas."
+tags: ["cognitrace", "observability", "debugging", "agents", "telemetry"]
+readTime: 6
+---
+
+Cuando falla un sistema distribuido o una simulación multi-agente, los logs tradicionales escupen torrentes lineales de texto repetitivo. Si entregas ese volcado crudo a un LLM, desperdicias el 90 % de su atención leyendo marcas de tiempo redundantes y *stack frames* irrelevantes.
+
+**CogniTrace** actúa como un prisma causal delante del depurador:
+
+<table>
+  <thead>
+    <tr>
+      <th>Ruido Crudo</th>
+      <th>Transformación CogniTrace</th>
+      <th>Ganancia Operativa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Miles de reintentos idénticos en bucle</td>
+      <td>Plegado estructural con contador y delta temporal</td>
+      <td>Reducción masiva de tokens sin perder frecuencia real</td>
+    </tr>
+    <tr>
+      <td>Eventos dispersos en múltiples hilos</td>
+      <td>Alineación por grafo causal e ID de correlación</td>
+      <td>Aislamiento exacto de la primera divergencia de estado</td>
+    </tr>
+    <tr>
+      <td>Errores genéricos sin invariante roto</td>
+      <td>Etiquetado con precondición fallida del contrato AST</td>
+      <td>Diagnóstico reproducible en la primera iteración</td>
+    </tr>
+  </tbody>
+</table>
+
+Depurar bien consiste en hacer visible la cadena exacta entre causa y síntoma. Una buena traza cognitiva ahorra horas humanas y evita que un agente proponga parches sintomáticos sobre la línea equivocada.

@@ -1,0 +1,26 @@
+---
+title: "LuxLogicArena: Duelos Ópticos IA vs IA como Banco de Pruebas Espacial"
+description: "Por qué observar a dos agentes negociar espejos, láseres y oclusiones físicas revela fallos de razonamiento que ningún test textual detecta."
+date: 2026-12-07
+author: "Híbrido"
+sector: "Arenas Multi-Agente & Óptica"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "simulacion"
+lang: "es"
+repoSlug: "LuxLogicArena"
+constellation: "juegos-bio"
+agentSummary: "Diseño de LuxLogicArena: coliseo de puzles láser por turnos entre agentes IA para evaluar razonamiento espacial multi-paso y detección de bloqueos."
+tags: ["luxlogicarena", "ai-vs-ai", "laser-puzzles", "spatial-reasoning", "python"]
+readTime: 5
+---
+
+Los modelos de lenguaje suelen sobresalir manipulando texto lineal y fallar silenciosamente en tareas que exigen **simular física espacial a tres o cuatro rebotes vista**. **LuxLogicArena** convierte esa debilidad en un coliseo visible y medible.
+
+## Anatomía de un duelo en la arena
+
+En cada turno sobre la cuadrícula óptica, el Agente Esmeralda y el Agente Ámbar pueden rotar un espejo, interponer un escudo o activar un divisor de haz:
+
+- **Causalidad instantánea no local:** Tocar una sola casilla en la esquina superior izquierda redirige el láser completo seis columnas más allá.
+- **Imposible fingir aciertos:** Un rayo o alcanza el receptor del rival o queda interceptado; no existe la "respuesta convincente a medias".
+- **Aprendizaje observable:** Al reproducir partidas completas entre distintas heurísticas, resulta inmediato detectar qué agente planifica en grafo completo y cuál improvisa localmente sin mirar las líneas de visión globales.

@@ -1,0 +1,39 @@
+---
+title: "Question-First Protocol: Las Preguntas como Ciudadanos de Primera Clase en IA"
+description: "Por qué los sistemas multi-agente fallan cuando optimizan respuestas rápidas antes de validar la pregunta raíz."
+date: 2026-12-09
+author: "Híbrido"
+sector: "Agent-Protocols"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "Agents-Question-First-Protocol"
+constellation: "ia-protocolos"
+agentSummary: "Presenta el Question-First Protocol (QOP): modelar preguntas tipadas, dependencias epistémicas y criterios de cierre verificables antes de autorizar ejecución o generación masiva de código."
+tags: ["qop", "agents", "epistemology", "protocol", "ai"]
+---
+
+## El sesgo de la respuesta inmediata
+
+Los modelos de lenguaje actuales están entrenados para sonar útiles desde el primer token. Ante una petición ambigua o una base de código desconocida, la tendencia por defecto es **adivinar la arquitectura más probable** y escribir cientos de líneas sobre supuestos no verificados.
+
+**Agents-Question-First-Protocol (QOP)** invierte el flujo operativo: antes de producir artefactos, el agente promueve las incógnitas críticas a **objetos estructurados de primera clase**.
+
+## Estructura mínima de una Pregunta QOP
+
+```json
+{
+  "questionId": "q-auth-boundary",
+  "blocking": true,
+  "evidenceNeeded": "read_file:src/content.config.ts",
+  "falsifiableBy": "astro check && verify-dist",
+  "resolution": null
+}
+```
+
+## Beneficios medibles en flujos largos
+
+1. **Reducción de retrabajo:** Resolver dos preguntas bloqueantes al inicio evita refactorizar diez archivos equivocados veinte minutos después.
+2. **Trazabilidad entre agentes:** Cuando un sub-agente delega en otro, entrega el árbol de preguntas abiertas y cerradas en lugar de un resumen vago.
+3. **Alianza con `SilicioSocratico`:** La interrogación socrática deja de ser retórica y se vuelve grafo ejecutable de verificación.

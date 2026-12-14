@@ -1,0 +1,31 @@
+---
+title: "Sylva Tectonica: Estrategia por Turnos Donde el Tablero Es Geología Viva"
+description: "Diseñando un juego táctico 3D en Godot donde elevar o subducir placas tectónicas redefine la geometría del combate y los duelos IA contra IA."
+date: 2026-12-12
+author: "Humano"
+sector: "Tectonic-Strategy"
+rating: "5.0/5"
+channel: "repo-logs"
+epistemicMode: "arquitectura"
+lang: "es"
+repoSlug: "Sylva-Tectonica"
+constellation: "juegos-bio"
+agentSummary: "Documenta la arquitectura de Sylva Tectonica en Godot 3D: hexágonos con elevación física mutable, fallas de magma, heurísticas para partidas IA-vs-IA y ritmo táctico lento."
+tags: ["sylva-tectonica", "godot", "strategy", "3d", "ai-vs-ai"]
+---
+
+## Cuando el terreno no es un fondo estático
+
+En casi todos los juegos tácticos por turnos, el mapa es un escenario congelado sobre el cual se mueven fichas. **Sylva Tectonica** invierte esa premisa: el tablero mismo es un organismo geológico lento. Elevar una placa hexagonal abre líneas de visión pero crea una falla sísmica en el borde contiguo; subducir un sector inunda de energía geotérmica los monolitos vecinos.
+
+## Reglas tácticas acopladas a la litosfera
+
+El núcleo en **Godot** separa el estado de las unidades de la topología de placas mediante tres invariantes:
+
+- **Conservación de relieve:** Cada impulso tectónico redistribuye altura entre placas adyacentes, forzando al jugador a pensar dos turnos adelante en términos de pendiente y sombra.
+- **Resonancia de monolitos:** Los cristales musgosos amplifican alcance solo cuando la placa que los sostiene permanece estable durante un ciclo completo.
+- **Paciencia estratégica:** No gana quien avanza más rápido en línea recta, sino quien moldea la cuenca donde el rival queda sin puntos de apoyo.
+
+## Duelos IA contra IA como laboratorio de balance
+
+Antes de ajustar valores a ciegas, el modo espectador enfrenta dos personalidades de agente distintas: una *tectónica-expansiva* (que busca fracturar rutas tempranas) y otra *cristalina-defensiva* (que estabiliza mesetas altas). Observar cientos de turnos autónomos reveló enseguida qué combinaciones de falla eran demasiado baratas y devolvió al tablero la elegancia lenta de una cordillera en movimiento.
