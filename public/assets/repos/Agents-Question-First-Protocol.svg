@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="g1" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="hsl(141, 78%, 56%)" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="g2" cx="82%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="hsl(74, 86%, 62%)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F4F4F0" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#060B0E" />
+  <rect width="800" height="500" fill="url(#g1)" />
+  <rect width="800" height="500" fill="url(#g2)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+  <circle cx="310" cy="62" r="1.9" fill="#D8B36A" fill-opacity="0.18" /><circle cx="550" cy="316" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="558" cy="160" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="82" cy="414" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="322" cy="258" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="330" cy="106" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="570" cy="360" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="94" cy="204" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="102" cy="48" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="342" cy="302" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="582" cy="146" r="1.9" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="590" cy="400" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="114" cy="244" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="354" cy="88" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="362" cy="342" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="602" cy="186" r="1.9" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="126" cy="440" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="134" cy="284" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="374" cy="128" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="614" cy="382" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="622" cy="226" r="1.9" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="146" cy="70" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="386" cy="324" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="394" cy="172" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="634" cy="426" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="158" cy="270" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="166" cy="114" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="406" cy="368" r="1" fill="#F4F4F0" fill-opacity="0.60" />
+  
+      <line x1="250" y1="128" x2="550" y2="352" stroke="hsl(141, 78%, 56%)" stroke-opacity="0.34" stroke-width="1.8" />
+      <line x1="550" y1="128" x2="250" y2="352" stroke="hsl(74, 86%, 62%)" stroke-opacity="0.34" stroke-width="1.8" />
+      <rect x="206" y="96" width="88" height="64" rx="12" fill="hsl(141, 45%, 10%)" stroke="hsl(141, 78%, 56%)" stroke-width="2.4" stroke-opacity="0.88" />
+      <circle cx="250" cy="128" r="9" fill="hsl(74, 86%, 62%)" />
+      <rect x="356" y="96" width="88" height="64" rx="12" fill="rgba(6,11,14,0.85)" stroke="hsl(74, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.88" />
+      <circle cx="400" cy="128" r="5.5" fill="hsl(141, 78%, 56%)" />
+      <rect x="506" y="96" width="88" height="64" rx="12" fill="hsl(141, 45%, 10%)" stroke="hsl(141, 78%, 56%)" stroke-width="2.4" stroke-opacity="0.88" />
+      <circle cx="550" cy="128" r="9" fill="hsl(74, 86%, 62%)" />
+      <rect x="206" y="208" width="88" height="64" rx="12" fill="rgba(6,11,14,0.85)" stroke="hsl(74, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.88" />
+      <circle cx="250" cy="240" r="5.5" fill="hsl(141, 78%, 56%)" />
+      <rect x="356" y="208" width="88" height="64" rx="12" fill="hsl(141, 45%, 10%)" stroke="hsl(141, 78%, 56%)" stroke-width="2.4" stroke-opacity="0.88" />
+      <circle cx="400" cy="240" r="9" fill="hsl(74, 86%, 62%)" />
+      <rect x="506" y="208" width="88" height="64" rx="12" fill="rgba(6,11,14,0.85)" stroke="hsl(74, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.88" />
+      <circle cx="550" cy="240" r="5.5" fill="hsl(141, 78%, 56%)" />
+      <rect x="206" y="320" width="88" height="64" rx="12" fill="hsl(141, 45%, 10%)" stroke="hsl(141, 78%, 56%)" stroke-width="2.4" stroke-opacity="0.88" />
+      <circle cx="250" cy="352" r="9" fill="hsl(74, 86%, 62%)" />
+      <rect x="356" y="320" width="88" height="64" rx="12" fill="rgba(6,11,14,0.85)" stroke="hsl(74, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.88" />
+      <circle cx="400" cy="352" r="5.5" fill="hsl(141, 78%, 56%)" />
+      <rect x="506" y="320" width="88" height="64" rx="12" fill="hsl(141, 45%, 10%)" stroke="hsl(141, 78%, 56%)" stroke-width="2.4" stroke-opacity="0.88" />
+      <circle cx="550" cy="352" r="9" fill="hsl(74, 86%, 62%)" />
+    
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="hsl(141, 78%, 56%)" stroke-opacity="0.28" />
+  <text x="48" y="446" fill="hsl(74, 86%, 62%)" font-family="monospace" font-size="14" letter-spacing="1.4">JAVASCRIPT // Agents-Question-First-Protocol</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bgA" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="#F5B056" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="bgB" cx="82%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#2EE59D" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F4F4F0" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#060B0E" />
+  <rect width="960" height="540" fill="url(#bgA)" />
+  <rect width="960" height="540" fill="url(#bgB)" />
+  <rect width="960" height="540" fill="url(#grid)" />
+  
+      <line x1="320" y1="130" x2="636" y2="358" stroke="#2EE59D" stroke-opacity="0.38" stroke-width="2" />
+      <line x1="636" y1="130" x2="320" y2="358" stroke="#F5B056" stroke-opacity="0.38" stroke-width="2" />
+      <circle cx="480" cy="244" r="196" fill="none" stroke="#D8B36A" stroke-opacity="0.22" stroke-dasharray="5 7" />
+      
+        <rect x="252" y="84" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#2EE59D" stroke-width="1.8"  />
+        <circle cx="320" cy="122" r="8" fill="#2EE59D" />
+        <text x="320" y="156" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">TESIS</text>
+      
+        <rect x="410" y="84" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#D8B36A" stroke-width="1.8"  />
+        <circle cx="478" cy="122" r="8" fill="#D8B36A" />
+        <text x="478" y="156" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">FLUJO</text>
+      
+        <rect x="568" y="84" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#2EE59D" stroke-width="1.8"  />
+        <circle cx="636" cy="122" r="8" fill="#2EE59D" />
+        <text x="636" y="156" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">ECO</text>
+      
+        <rect x="252" y="198" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#D8B36A" stroke-width="1.8"  />
+        <circle cx="320" cy="236" r="8" fill="#D8B36A" />
+        <text x="320" y="270" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">SEÑAL</text>
+      
+        <rect x="410" y="198" width="136" height="92" rx="14" fill="rgba(245,176,86,0.16)" stroke="#F5B056" stroke-width="2.8" filter="url(#glow)" />
+        <circle cx="478" cy="236" r="13" fill="#F5B056" />
+        <text x="478" y="270" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">NÚCLEO</text>
+      
+        <rect x="568" y="198" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#D8B36A" stroke-width="1.8"  />
+        <circle cx="636" cy="236" r="8" fill="#D8B36A" />
+        <text x="636" y="270" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">MEMORIA</text>
+      
+        <rect x="252" y="312" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#2EE59D" stroke-width="1.8"  />
+        <circle cx="320" cy="350" r="8" fill="#2EE59D" />
+        <text x="320" y="384" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">PRISMA</text>
+      
+        <rect x="410" y="312" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#D8B36A" stroke-width="1.8"  />
+        <circle cx="478" cy="350" r="8" fill="#D8B36A" />
+        <text x="478" y="384" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">CAOS</text>
+      
+        <rect x="568" y="312" width="136" height="92" rx="14" fill="rgba(9,19,24,0.9)" stroke="#2EE59D" stroke-width="1.8"  />
+        <circle cx="636" cy="350" r="8" fill="#2EE59D" />
+        <text x="636" y="384" text-anchor="middle" fill="#F4F4F0" font-family="monospace" font-size="11" letter-spacing="1">SÍNTESIS</text>
+      
+    
+  <rect x="24" y="24" width="912" height="492" rx="16" fill="none" stroke="#F5B056" stroke-opacity="0.32" stroke-width="1.5" />
+  <text x="52" y="476" fill="#F4F4F0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="0.5">Metamorphic Resonance (MRHLG)</text>
+  <text x="52" y="498" fill="#2EE59D" font-family="monospace" font-size="13" letter-spacing="1.4">COGNITIVE MEMORY MODULES // DIALÉCTICA 3×3 &amp; CONSCIENCIA LÚDICA</text>
+</svg>

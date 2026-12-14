@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="g1" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="hsl(144, 78%, 56%)" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="g2" cx="82%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="hsl(72, 86%, 62%)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F4F4F0" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#060B0E" />
+  <rect width="800" height="500" fill="url(#g1)" />
+  <rect width="800" height="500" fill="url(#g2)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+  <circle cx="371" cy="369" r="1.9" fill="#D8B36A" fill-opacity="0.18" /><circle cx="722" cy="78" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="357" cy="201" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="708" cy="320" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="111" cy="439" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="462" cy="148" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="97" cy="271" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="216" cy="390" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="567" cy="99" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="202" cy="222" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="553" cy="341" r="1.9" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="672" cy="50" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="307" cy="169" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="658" cy="292" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="61" cy="411" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="412" cy="120" r="1.9" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="47" cy="239" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="166" cy="362" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="517" cy="71" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="152" cy="190" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="503" cy="313" r="1.9" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="622" cy="432" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="257" cy="141" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="608" cy="260" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="727" cy="383" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="362" cy="92" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="713" cy="211" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="348" cy="330" r="1" fill="#F4F4F0" fill-opacity="0.60" />
+  
+    <circle cx="245" cy="242" r="64" fill="rgba(46,229,157,0.12)" stroke="#2EE59D" stroke-width="2.4" />
+    <circle cx="555" cy="242" r="64" fill="rgba(245,176,86,0.12)" stroke="#F5B056" stroke-width="2.4" />
+    <path d="M 309 224 C 370 164, 430 320, 491 224" fill="none" stroke="#2EE59D" stroke-width="2.8" filter="url(#glow)" />
+    <path d="M 309 260 C 370 320, 430 164, 491 260" fill="none" stroke="#D8B36A" stroke-width="2.2" />
+    <circle cx="400" cy="242" r="14" fill="#060B0E" stroke="#F4F4F0" stroke-width="2.5" />
+  
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="hsl(144, 78%, 56%)" stroke-opacity="0.28" />
+  <text x="48" y="446" fill="hsl(72, 86%, 62%)" font-family="monospace" font-size="14" letter-spacing="1.4">PYTHON // GaiaHumanSynapse</text>
+</svg>

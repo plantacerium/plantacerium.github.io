@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="g1" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="hsl(184, 78%, 56%)" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="g2" cx="82%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="hsl(53, 86%, 62%)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F4F4F0" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#060B0E" />
+  <rect width="800" height="500" fill="url(#g1)" />
+  <rect width="800" height="500" fill="url(#g2)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+  <circle cx="207" cy="435" r="1.9" fill="#D8B36A" fill-opacity="0.18" /><circle cx="134" cy="56" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="293" cy="87" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="452" cy="118" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="611" cy="149" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="54" cy="180" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="213" cy="207" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="372" cy="238" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="299" cy="269" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="458" cy="300" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="617" cy="331" r="1.9" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="60" cy="362" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="219" cy="393" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="378" cy="424" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="537" cy="45" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="464" cy="72" r="1.9" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="623" cy="103" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="66" cy="134" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="225" cy="165" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="384" cy="196" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="543" cy="227" r="1.9" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="702" cy="258" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="629" cy="289" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="72" cy="320" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="231" cy="351" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="390" cy="378" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="549" cy="409" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="708" cy="440" r="1" fill="#F4F4F0" fill-opacity="0.60" />
+  
+      <circle cx="400" cy="242" r="175" fill="none" stroke="hsl(184, 78%, 56%)" stroke-opacity="0.22" stroke-dasharray="4 6" />
+      <circle cx="400" cy="242" r="95" fill="none" stroke="hsl(53, 86%, 62%)" stroke-opacity="0.3" />
+      <line x1="400" y1="242" x2="519.7" y2="299.6" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="519.7" y1="299.6" x2="536.7" y2="364.0" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="439.0" y2="340.2" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="439.0" y1="340.2" x2="381.8" y2="391.6" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="340.2" y2="334.9" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="340.2" y1="334.9" x2="235.5" y2="349.1" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="269.3" y2="286.1" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="269.3" y1="286.1" x2="166.1" y2="256.6" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="259.5" y2="216.7" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="259.5" y1="216.7" x2="206.2" y2="157.2" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="315.5" y2="159.1" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="315.5" y1="159.1" x2="336.9" y2="97.5" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="411.1" y2="140.3" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="411.1" y1="140.3" x2="497.2" y2="105.4" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="501.4" y2="169.1" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="501.4" y1="169.1" x2="612.0" y2="177.3" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <line x1="400" y1="242" x2="544.3" y2="232.0" stroke="hsl(184, 78%, 56%)" stroke-width="2.2" stroke-opacity="0.78" />
+      <line x1="544.3" y1="232.0" x2="627.6" y2="279.4" stroke="hsl(53, 86%, 62%)" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="5 5" />
+      <circle cx="519.7" cy="299.6" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="536.7" cy="364.0" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="439.0" cy="340.2" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="381.8" cy="391.6" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="340.2" cy="334.9" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="235.5" cy="349.1" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="269.3" cy="286.1" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="166.1" cy="256.6" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="259.5" cy="216.7" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="206.2" cy="157.2" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="315.5" cy="159.1" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="336.9" cy="97.5" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="411.1" cy="140.3" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="497.2" cy="105.4" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="501.4" cy="169.1" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="612.0" cy="177.3" r="6" fill="hsl(53, 86%, 62%)" />
+      <circle cx="544.3" cy="232.0" r="10" fill="#060B0E" stroke="hsl(184, 78%, 56%)" stroke-width="2.5" />
+      <circle cx="627.6" cy="279.4" r="6" fill="hsl(53, 86%, 62%)" />
+      <polygon points="400,214 428,242 400,270 372,242" fill="hsl(184, 45%, 10%)" stroke="hsl(53, 86%, 62%)" stroke-width="2.8" filter="url(#glow)" />
+    
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="hsl(184, 78%, 56%)" stroke-opacity="0.28" />
+  <text x="48" y="446" fill="hsl(53, 86%, 62%)" font-family="monospace" font-size="14" letter-spacing="1.4">PYTHON // MRHLG-Swarm-Engine</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="g1" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="hsl(151, 78%, 56%)" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="g2" cx="82%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="hsl(49, 86%, 62%)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F4F4F0" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#060B0E" />
+  <rect width="800" height="500" fill="url(#g1)" />
+  <rect width="800" height="500" fill="url(#g2)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+  <circle cx="420" cy="286" r="1.9" fill="#D8B36A" fill-opacity="0.18" /><circle cx="134" cy="146" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="80" cy="416" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="510" cy="276" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="224" cy="140" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="654" cy="410" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="600" cy="270" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="314" cy="134" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="744" cy="404" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="458" cy="264" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="404" cy="128" r="1.9" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="118" cy="398" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="548" cy="258" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="262" cy="122" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="692" cy="392" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="638" cy="252" r="1.9" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="352" cy="116" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="66" cy="386" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="496" cy="246" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="442" cy="106" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="156" cy="380" r="1.9" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="586" cy="240" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="300" cy="100" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="246" cy="374" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="676" cy="234" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="390" cy="94" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="104" cy="368" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="50" cy="228" r="1" fill="#F4F4F0" fill-opacity="0.60" />
+  
+    <path d="M 110 340 Q 400 72 690 340" fill="none" stroke="#2EE59D" stroke-width="2.4" />
+    <path d="M 110 144 Q 400 412 690 144" fill="none" stroke="#F5B056" stroke-width="2.4" />
+    <circle cx="265" cy="230" r="22" fill="#060B0E" stroke="#2EE59D" stroke-width="3" filter="url(#glow)" />
+    <circle cx="400" cy="242" r="28" fill="#060B0E" stroke="#D8B36A" stroke-width="3" filter="url(#glow)" />
+    <circle cx="535" cy="254" r="22" fill="#060B0E" stroke="#F5B056" stroke-width="3" filter="url(#glow)" />
+  
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="hsl(151, 78%, 56%)" stroke-opacity="0.28" />
+  <text x="48" y="446" fill="hsl(49, 86%, 62%)" font-family="monospace" font-size="14" letter-spacing="1.4">JAVASCRIPT // Gocurvicnamics</text>
+</svg>

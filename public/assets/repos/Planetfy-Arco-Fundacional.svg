@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="g1" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="hsl(144, 78%, 56%)" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="g2" cx="82%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="hsl(62, 86%, 62%)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F4F4F0" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#060B0E" />
+  <rect width="800" height="500" fill="url(#g1)" />
+  <rect width="800" height="500" fill="url(#g2)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+  <circle cx="403" cy="73" r="1.9" fill="#D8B36A" fill-opacity="0.18" /><circle cx="178" cy="108" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="437" cy="143" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="212" cy="178" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="471" cy="209" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="246" cy="244" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="505" cy="279" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="280" cy="314" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="539" cy="349" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="314" cy="384" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="573" cy="415" r="1.9" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="348" cy="40" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="607" cy="75" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="382" cy="110" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="641" cy="145" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="416" cy="180" r="1.9" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="675" cy="211" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="450" cy="246" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="709" cy="281" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="484" cy="316" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="743" cy="351" r="1.9" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="518" cy="382" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="61" cy="417" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="552" cy="42" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="95" cy="77" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="586" cy="112" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="129" cy="147" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="620" cy="178" r="1" fill="#F4F4F0" fill-opacity="0.60" />
+  
+      <path d="M 85 385 Q 400 75 715 385" fill="none" stroke="#D8B36A" stroke-width="2.2" stroke-opacity="0.72" stroke-dasharray="6 6" />
+      <path d="M 110 345 Q 400 135 690 345" fill="none" stroke="#2EE59D" stroke-width="1.6" stroke-opacity="0.55" />
+      <circle cx="205" cy="268" r="56" fill="#0B1F24" stroke="#2EE59D" stroke-width="2.5" filter="url(#glow)" />
+      <ellipse cx="205" cy="268" rx="88" ry="20" transform="rotate(-18 205 268)" fill="none" stroke="#D8B36A" stroke-width="1.8" stroke-opacity="0.78" />
+      <circle cx="405" cy="176" r="76" fill="#131922" stroke="#F5B056" stroke-width="2.8" filter="url(#glow)" />
+      <path d="M 352 162 Q 405 196 458 158" fill="none" stroke="#2EE59D" stroke-width="2" stroke-opacity="0.7" />
+      <circle cx="605" cy="272" r="44" fill="#0E231D" stroke="#7CE7C2" stroke-width="2.2" />
+      <path d="M 248 228 L 336 188 M 478 198 L 564 252" stroke="#F4F4F0" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 4" />
+      <polygon points="405,68 412,86 430,92 412,98 405,116 398,98 380,92 398,86" fill="#F5B056" />
+    
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="hsl(144, 78%, 56%)" stroke-opacity="0.28" />
+  <text x="48" y="446" fill="hsl(62, 86%, 62%)" font-family="monospace" font-size="14" letter-spacing="1.4">GODOT / MULTI // Planetfy-Arco-Fundacional</text>
+</svg>

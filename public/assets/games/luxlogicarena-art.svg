@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bgA" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="#38F2A8" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="bgB" cx="82%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#F5B056" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F4F4F0" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#060B0E" />
+  <rect width="960" height="540" fill="url(#bgA)" />
+  <rect width="960" height="540" fill="url(#bgB)" />
+  <rect width="960" height="540" fill="url(#grid)" />
+  
+      <rect x="198" y="92" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="292" y="92" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="386" y="92" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="480" y="92" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="574" y="92" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="668" y="92" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="198" y="176" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="292" y="176" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="386" y="176" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="480" y="176" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="574" y="176" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="668" y="176" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="198" y="260" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="292" y="260" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="386" y="260" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="480" y="260" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="574" y="260" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="668" y="260" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="198" y="344" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="292" y="344" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="386" y="344" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="480" y="344" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="574" y="344" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" /><rect x="668" y="344" width="82" height="72" rx="8" fill="rgba(8,18,22,0.72)" stroke="#2EE59D" stroke-opacity="0.16" />
+      <!-- Emerald Agent Emitter -->
+      <circle cx="152" cy="128" r="24" fill="#060B0E" stroke="#2EE59D" stroke-width="3" filter="url(#glow)" />
+      <polyline points="176,128 334,128 334,296 520,296 520,212 708,212" fill="none" stroke="#2EE59D" stroke-width="3.6" filter="url(#glow)" />
+      <!-- Amber Agent Emitter -->
+      <circle cx="808" cy="380" r="24" fill="#060B0E" stroke="#F5B056" stroke-width="3" filter="url(#glow)" />
+      <polyline points="784,380 614,380 614,128 428,128 428,380 240,380" fill="none" stroke="#F5B056" stroke-width="3.4" filter="url(#glow)" />
+      <!-- Optical Mirrors -->
+      <line x1="316" y1="110" x2="352" y2="146" stroke="#F4F4F0" stroke-width="4" />
+      <line x1="596" y1="110" x2="632" y2="146" stroke="#F4F4F0" stroke-width="4" />
+      <polygon points="480,224 510,254 480,284 450,254" fill="#060B0E" stroke="#D8B36A" stroke-width="2.8" filter="url(#glow)" />
+    
+  <rect x="24" y="24" width="912" height="492" rx="16" fill="none" stroke="#38F2A8" stroke-opacity="0.32" stroke-width="1.5" />
+  <text x="52" y="476" fill="#F4F4F0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="0.5">LuxLogicArena</text>
+  <text x="52" y="498" fill="#F5B056" font-family="monospace" font-size="13" letter-spacing="1.4">AI VS AI OPTICAL COLISEUM // LÁSERES COHERENTES &amp; HEURÍSTICA ESPACIAL</text>
+</svg>

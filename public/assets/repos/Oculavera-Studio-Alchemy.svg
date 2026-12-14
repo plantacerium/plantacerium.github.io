@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="g1" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="hsl(217, 78%, 56%)" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="g2" cx="82%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="hsl(59, 86%, 62%)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F4F4F0" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#060B0E" />
+  <rect width="800" height="500" fill="url(#g1)" />
+  <rect width="800" height="500" fill="url(#g2)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+  <circle cx="522" cy="376" r="1.9" fill="#D8B36A" fill-opacity="0.18" /><circle cx="278" cy="88" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="518" cy="210" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="42" cy="332" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="282" cy="40" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="754" cy="162" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="278" cy="284" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="518" cy="402" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="42" cy="114" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="514" cy="236" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="754" cy="354" r="1.9" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="278" cy="66" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="518" cy="188" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="274" cy="306" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="514" cy="428" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="754" cy="140" r="1.9" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="278" cy="262" r="1" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="750" cy="380" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="274" cy="92" r="1" fill="#D8B36A" fill-opacity="0.46" /><circle cx="514" cy="214" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="754" cy="332" r="1.9" fill="#F4F4F0" fill-opacity="0.18" /><circle cx="510" cy="44" r="1" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="750" cy="166" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="274" cy="284" r="1" fill="#F4F4F0" fill-opacity="0.60" /><circle cx="514" cy="406" r="1" fill="#D8B36A" fill-opacity="0.18" /><circle cx="270" cy="118" r="1.9" fill="#F4F4F0" fill-opacity="0.32" /><circle cx="510" cy="236" r="1" fill="#F4F4F0" fill-opacity="0.46" /><circle cx="750" cy="358" r="1" fill="#F4F4F0" fill-opacity="0.60" />
+  
+      <line x1="78" y1="242" x2="344" y2="242" stroke="#F4F4F0" stroke-width="4" filter="url(#glow)" />
+      <polygon points="395,112 505,314 285,314" fill="rgba(46,229,157,0.10)" stroke="#52F2B8" stroke-width="2.8" filter="url(#glow)" />
+      <line x1="448" y1="212" x2="710" y2="145" stroke="#2EE59D" stroke-width="3" />
+      <line x1="464" y1="238" x2="715" y2="238" stroke="#F5B056" stroke-width="3" />
+      <line x1="478" y1="266" x2="706" y2="326" stroke="#D8B36A" stroke-width="3" />
+      <circle cx="176" cy="242" r="46" fill="none" stroke="#D8B36A" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 4" />
+      <circle cx="176" cy="242" r="26" fill="none" stroke="#2EE59D" stroke-width="2" />
+      <rect x="505" y="370" width="4.5" height="18" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="512" y="357" width="4.5" height="31" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="519" y="344" width="4.5" height="44" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="526" y="331" width="4.5" height="57" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="533" y="343" width="4.5" height="45" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="540" y="331" width="4.5" height="57" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="547" y="320" width="4.5" height="68" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="554" y="309" width="4.5" height="79" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="561" y="323" width="4.5" height="65" rx="2" fill="#2EE59D" fill-opacity="0.85" /><rect x="568" y="313" width="4.5" height="75" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="575" y="305" width="4.5" height="83" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="582" y="297" width="4.5" height="91" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="589" y="314" width="4.5" height="74" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="596" y="308" width="4.5" height="80" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="603" y="303" width="4.5" height="85" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="610" y="299" width="4.5" height="89" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="617" y="319" width="4.5" height="69" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="624" y="317" width="4.5" height="71" rx="2" fill="#F5B056" fill-opacity="0.85" /><rect x="631" y="315" width="4.5" height="73" rx="2" fill="#D8B36A" fill-opacity="0.85" /><rect x="638" y="314" width="4.5" height="74" rx="2" fill="#D8B36A" fill-opacity="0.85" /><rect x="645" y="337" width="4.5" height="51" rx="2" fill="#D8B36A" fill-opacity="0.85" /><rect x="652" y="337" width="4.5" height="51" rx="2" fill="#D8B36A" fill-opacity="0.85" /><rect x="659" y="337" width="4.5" height="51" rx="2" fill="#D8B36A" fill-opacity="0.85" /><rect x="666" y="338" width="4.5" height="50" rx="2" fill="#D8B36A" fill-opacity="0.85" /><rect x="673" y="363" width="4.5" height="25" rx="2" fill="#D8B36A" fill-opacity="0.85" /><rect x="680" y="364" width="4.5" height="24" rx="2" fill="#D8B36A" fill-opacity="0.85" />
+    
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="hsl(217, 78%, 56%)" stroke-opacity="0.28" />
+  <text x="48" y="446" fill="hsl(59, 86%, 62%)" font-family="monospace" font-size="14" letter-spacing="1.4">TYPESCRIPT // Oculavera-Studio-Alchemy</text>
+</svg>

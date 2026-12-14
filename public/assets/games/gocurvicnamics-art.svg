@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bgA" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="#2EE59D" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="bgB" cx="82%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#F5B056" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F4F4F0" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#060B0E" />
+  <rect width="960" height="540" fill="url(#bgA)" />
+  <rect width="960" height="540" fill="url(#bgB)" />
+  <rect width="960" height="540" fill="url(#grid)" />
+  
+      <path d="M 105 365 Q 480 42 855 365" fill="none" stroke="#2EE59D" stroke-width="2.6" filter="url(#glow)" />
+      <path d="M 105 135 Q 480 458 855 135" fill="none" stroke="#F5B056" stroke-width="2.4" stroke-opacity="0.88" />
+      <path d="M 160 280 C 310 110, 620 400, 815 190" fill="none" stroke="#D8B36A" stroke-width="2.2" stroke-dasharray="8 6" />
+      <ellipse cx="480" cy="252" rx="310" ry="140" fill="none" stroke="#F4F4F0" stroke-opacity="0.12" />
+      <ellipse cx="480" cy="252" rx="205" ry="92" fill="none" stroke="#2EE59D" stroke-opacity="0.22" />
+      
+        <circle cx="225" cy="224" r="30" fill="none" stroke="#2EE59D" stroke-opacity="0.28" stroke-dasharray="4 4" />
+        <circle cx="225" cy="224" r="18" fill="#060B0E" stroke="#2EE59D" stroke-width="3" filter="url(#glow)" />
+        <circle cx="225" cy="224" r="5" fill="#2EE59D" />
+      
+        <circle cx="392" cy="165" r="34" fill="none" stroke="#F5B056" stroke-opacity="0.28" stroke-dasharray="4 4" />
+        <circle cx="392" cy="165" r="22" fill="#060B0E" stroke="#F5B056" stroke-width="3" filter="url(#glow)" />
+        <circle cx="392" cy="165" r="5" fill="#F5B056" />
+      
+        <circle cx="525" cy="272" r="38" fill="none" stroke="#D8B36A" stroke-opacity="0.28" stroke-dasharray="4 4" />
+        <circle cx="525" cy="272" r="26" fill="#060B0E" stroke="#D8B36A" stroke-width="3" filter="url(#glow)" />
+        <circle cx="525" cy="272" r="5" fill="#D8B36A" />
+      
+        <circle cx="682" cy="198" r="31" fill="none" stroke="#2EE59D" stroke-opacity="0.28" stroke-dasharray="4 4" />
+        <circle cx="682" cy="198" r="19" fill="#060B0E" stroke="#2EE59D" stroke-width="3" filter="url(#glow)" />
+        <circle cx="682" cy="198" r="5" fill="#2EE59D" />
+      
+        <circle cx="742" cy="332" r="29" fill="none" stroke="#F5B056" stroke-opacity="0.28" stroke-dasharray="4 4" />
+        <circle cx="742" cy="332" r="17" fill="#060B0E" stroke="#F5B056" stroke-width="3" filter="url(#glow)" />
+        <circle cx="742" cy="332" r="5" fill="#F5B056" />
+      
+    
+  <rect x="24" y="24" width="912" height="492" rx="16" fill="none" stroke="#2EE59D" stroke-opacity="0.32" stroke-width="1.5" />
+  <text x="52" y="476" fill="#F4F4F0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="0.5">Gocurvicnamics</text>
+  <text x="52" y="498" fill="#F5B056" font-family="monospace" font-size="13" letter-spacing="1.4">KINETIC CURVED STRATEGY // ÓRBITAS NO EUCLÍDEAS EN TIEMPO INFINITO</text>
+</svg>

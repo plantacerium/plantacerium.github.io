@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bgA" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="#5BE8C8" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="bgB" cx="82%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#D8B36A" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F4F4F0" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#060B0E" />
+  <rect width="960" height="540" fill="url(#bgA)" />
+  <rect width="960" height="540" fill="url(#bgB)" />
+  <rect width="960" height="540" fill="url(#grid)" />
+  
+      <circle cx="480" cy="260" r="196" fill="none" stroke="#5BE8C8" stroke-opacity="0.18" stroke-dasharray="6 8" />
+      <polygon points="480,96 664,248 594,412 366,412 296,248" fill="rgba(91,232,200,0.08)" stroke="#5BE8C8" stroke-width="2.6" filter="url(#glow)" />
+      <polygon points="480,168.16 583.04,253.28 543.84,345.12 416.15999999999997,345.12 376.96,253.28" fill="none" stroke="#D8B36A" stroke-width="1.8" stroke-opacity="0.72" />
+      
+    <line x1="90" y1="252" x2="296" y2="248" stroke="#F4F4F0" stroke-width="3.6" filter="url(#glow)" />
+    <line x1="296" y1="248" x2="664" y2="248" stroke="#5BE8C8" stroke-width="2.5" stroke-opacity="0.85" />
+    <line x1="296" y1="248" x2="594" y2="412" stroke="#F5B056" stroke-width="2.5" stroke-opacity="0.85" />
+    <line x1="296" y1="248" x2="480" y2="96" stroke="#D8B36A" stroke-width="2.5" stroke-opacity="0.85" />
+    <line x1="664" y1="248" x2="870" y2="148" stroke="#2EE59D" stroke-width="3" filter="url(#glow)" />
+    <line x1="664" y1="248" x2="870" y2="298" stroke="#F5B056" stroke-width="2.8" filter="url(#glow)" />
+    <line x1="594" y1="412" x2="855" y2="438" stroke="#5BE8C8" stroke-width="2.4" />
+  
+      <circle cx="480" cy="96" r="8" fill="#060B0E" stroke="#5BE8C8" stroke-width="2.6" filter="url(#glow)" /><circle cx="664" cy="248" r="8" fill="#060B0E" stroke="#F5B056" stroke-width="2.6" filter="url(#glow)" /><circle cx="594" cy="412" r="8" fill="#060B0E" stroke="#5BE8C8" stroke-width="2.6" filter="url(#glow)" /><circle cx="366" cy="412" r="8" fill="#060B0E" stroke="#F5B056" stroke-width="2.6" filter="url(#glow)" /><circle cx="296" cy="248" r="8" fill="#060B0E" stroke="#5BE8C8" stroke-width="2.6" filter="url(#glow)" />
+      <circle cx="480" cy="260" r="14" fill="#F4F4F0" filter="url(#glow)" />
+    
+  <rect x="24" y="24" width="912" height="492" rx="16" fill="none" stroke="#5BE8C8" stroke-opacity="0.32" stroke-width="1.5" />
+  <text x="52" y="476" fill="#F4F4F0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="0.5">GeoLuminamics</text>
+  <text x="52" y="498" fill="#D8B36A" font-family="monospace" font-size="13" letter-spacing="1.4">PHOTON GEOMETRY ENGINE // REFRACCIÓN &amp; FLUJO ARMÓNICO</text>
+</svg>

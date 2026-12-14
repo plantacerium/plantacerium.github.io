@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bgA" cx="25%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="#2EE59D" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#081217" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="bgB" cx="82%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#D8B36A" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#060B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F4F4F0" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#060B0E" />
+  <rect width="960" height="540" fill="url(#bgA)" />
+  <rect width="960" height="540" fill="url(#bgB)" />
+  <rect width="960" height="540" fill="url(#grid)" />
+  
+      <rect x="140.0" y="242" width="9" height="40" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="156.5" y="230.5" width="9" height="63" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="173.0" y="222" width="9" height="80" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="189.5" y="218.5" width="9" height="87" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="206.0" y="222" width="9" height="80" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="222.5" y="231" width="9" height="62" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="239.0" y="244.5" width="9" height="35" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="255.5" y="250.5" width="9" height="23" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="272.0" y="237" width="9" height="50" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="288.5" y="227" width="9" height="70" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="305.0" y="222.5" width="9" height="79" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="321.5" y="224.5" width="9" height="75" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="338.0" y="231.5" width="9" height="61" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="354.5" y="242" width="9" height="40" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="371.0" y="253.5" width="9" height="17" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="387.5" y="247.5" width="9" height="29" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="404.0" y="242" width="9" height="40" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="420.5" y="242" width="9" height="40" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="437.0" y="247" width="9" height="30" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="453.5" y="254" width="9" height="16" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="470.0" y="244" width="9" height="36" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="486.5" y="235.5" width="9" height="53" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="503.0" y="230" width="9" height="64" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="519.5" y="230.5" width="9" height="63" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="536.0" y="236.5" width="9" height="51" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="552.5" y="247.5" width="9" height="29" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="569.0" y="248.5" width="9" height="27" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="585.5" y="234.5" width="9" height="55" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="602.0" y="223" width="9" height="78" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="618.5" y="217" width="9" height="90" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="635.0" y="217" width="9" height="90" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="651.5" y="223" width="9" height="78" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="668.0" y="234.5" width="9" height="55" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="684.5" y="248" width="9" height="28" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="701.0" y="248.5" width="9" height="27" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="717.5" y="238" width="9" height="48" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="734.0" y="233" width="9" height="58" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="750.5" y="233" width="9" height="58" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="767.0" y="238.5" width="9" height="47" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="783.5" y="247.5" width="9" height="29" rx="4" fill="#F5B056" fill-opacity="0.46" /><rect x="800.0" y="253" width="9" height="18" rx="4" fill="#2EE59D" fill-opacity="0.46" /><rect x="816.5" y="244.5" width="9" height="35" rx="4" fill="#2EE59D" fill-opacity="0.46" />
+      <circle cx="480" cy="260" r="176" fill="none" stroke="#D8B36A" stroke-opacity="0.28" stroke-dasharray="6 7" stroke-width="1.8" />
+      <circle cx="480" cy="260" r="138" fill="none" stroke="#2EE59D" stroke-opacity="0.48" stroke-width="2.2" />
+      <circle cx="480" cy="260" r="98" fill="#0B221E" stroke="#2EE59D" stroke-width="3" filter="url(#glow)" />
+      <path d="M 392 246 Q 436 205, 480 248 T 568 248" fill="none" stroke="#F5B056" stroke-width="2.8" />
+      <path d="M 402 280 Q 446 312, 490 272 T 558 278" fill="none" stroke="#D8B36A" stroke-width="2.4" />
+    
+  <rect x="24" y="24" width="912" height="492" rx="16" fill="none" stroke="#2EE59D" stroke-opacity="0.32" stroke-width="1.5" />
+  <text x="52" y="476" fill="#F4F4F0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="0.5">ResonantPlanet</text>
+  <text x="52" y="498" fill="#D8B36A" font-family="monospace" font-size="13" letter-spacing="1.4">BIOSFERA SÓNICA INTERACTIVA // AUDIO → ESTRATOS GEOLÓGICOS VIVOS</text>
+</svg>
