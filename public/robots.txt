@@ -1,0 +1,10 @@
+# Agent-First & Human Open Observatory
+# Structured index: https://plantacerium.github.io/llms.txt
+# Full markdown corpus: https://plantacerium.github.io/llms-full.txt
+# Semantic manifest: https://plantacerium.github.io/agent-manifest.json
+# JSON APIs: /api/projects.json | /api/posts.json | /api/comics.json | /api/voices.json
+
+User-agent: *
+Allow: /
+
+Sitemap: https://plantacerium.github.io/sitemap-index.xml
